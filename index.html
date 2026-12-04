@@ -178,6 +178,144 @@
   .section-oil { background: #FFF8E1; }
   .section-oil .label { color: #F9A825; }
 
+
+  /* ===== v2: 具体清单 + 营养拆解 + 做法 ====== */
+  .shopping-list {
+    background: white;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    border: 2px solid var(--green);
+  }
+  .shopping-list .sl-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sl-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dashed #e8e8e8;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .sl-item:last-child { border-bottom: none; }
+  .sl-dot {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    margin-top: 1px;
+  }
+  .dot-staple { background: var(--orange-light); }
+  .dot-protein { background: var(--red-light); }
+  .dot-veggie { background: var(--green-light); }
+  .dot-fruit { background: var(--purple-light); }
+  .dot-nut { background: var(--blue-light); }
+  .dot-oil { background: #FFF8E1; }
+  .sl-item .sl-qty { color: var(--gray); font-size: 13px; }
+
+  .analysis-block {
+    background: var(--gray-light);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .analysis-block .ab-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #444;
+    margin-bottom: 12px;
+  }
+  .macro-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .macro-chip {
+    flex: 1;
+    border-radius: 10px;
+    padding: 10px 8px;
+    text-align: center;
+    background: white;
+  }
+  .macro-chip .mc-label { font-size: 11px; color: var(--gray); margin-bottom: 3px; }
+  .macro-chip .mc-value { font-size: 13px; font-weight: 600; line-height: 1.35; }
+  .mc-carb .mc-value { color: var(--orange); }
+  .mc-protein .mc-value { color: var(--red); }
+  .mc-veggie .mc-value { color: var(--green-dark); }
+  .mc-extra .mc-value { color: var(--purple); }
+
+  .nutri-line {
+    font-size: 12.5px;
+    line-height: 1.75;
+    color: #666;
+    padding: 5px 0 5px 4px;
+    border-left: 3px solid #ddd;
+    margin-bottom: 6px;
+  }
+  .nutri-line b { color: #444; font-weight: 600; }
+  .nl-carb { border-color: var(--orange); }
+  .nl-protein { border-color: var(--red); }
+  .nl-veggie { border-color: var(--green); }
+  .nl-fruit { border-color: var(--purple); }
+  .nl-nut { border-color: var(--blue); }
+
+  .recipe-block {
+    background: #FFFDF5;
+    border: 1px solid #FFE7A8;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .recipe-block .rb-title {
+    font-size: 15px; font-weight: 700; color: #B8860B;
+    margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+  }
+  .recipe-card { margin-bottom: 16px; }
+  .recipe-card:last-child { margin-bottom: 0; }
+  .recipe-card .rc-head {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 8px;
+  }
+  .recipe-card .rc-name { font-size: 15px; font-weight: 700; color: #333; }
+  .rc-meta {
+    font-size: 11px; background: #FFF3D6; color: #A0761A;
+    padding: 2px 8px; border-radius: 20px;
+  }
+  .rc-sub { font-size: 12px; color: var(--gray); margin-bottom: 6px; }
+  .rc-sub b { color: #666; }
+  .rc-steps { margin: 0; padding-left: 20px; }
+  .rc-steps li { font-size: 13.5px; line-height: 1.75; color: #444; margin-bottom: 3px; }
+  .rc-tip {
+    margin-top: 8px;
+    background: white; border-radius: 8px;
+    padding: 8px 12px; font-size: 12.5px; line-height: 1.65; color: #666;
+  }
+  .rc-tip b { color: var(--green-dark); }
+
+  .toggle-recipes {
+    width: 100%;
+    background: #FFF3D6;
+    color: #A0761A;
+    border: none;
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 14px;
+    transition: background 0.2s;
+  }
+  .toggle-recipes:hover { background: #FFE7A8; }
+
   /* 营养提示 */
   .nutrition-tip {
     background: linear-gradient(135deg, #E8F5E9, #E3F2FD);
@@ -257,9 +395,8 @@
   .nav-item.active { color: var(--green); }
   .nav-item .nav-icon { font-size: 22px; display: block; margin-bottom: 2px; }
 
-  /* 记录页面 */
-  .record-page { display: none; }
-  .record-page.active { display: block; }
+  /* 三个页面各自独立，靠 .view 显隐 */
+  .view { display: none; }
 
   .record-day {
     background: white;
@@ -291,10 +428,79 @@
     margin: 2px 4px 2px 0;
     font-size: 12px;
   }
+  .record-day.today { border: 2px solid var(--green); }
+  .record-day .day-count { font-size: 12px; color: var(--green); font-weight: 600; }
+  .record-day .day-count.zero { color: #ccc; font-weight: 400; }
 
-  /* 周报页面 */
-  .weekly-page { display: none; }
-  .weekly-page.active { display: block; }
+  .rec-meal { padding: 8px 0; border-bottom: 1px dashed #eee; }
+  .rec-meal:last-child { border: none; padding-bottom: 0; }
+  .rec-meal.empty { color: #ccc; font-size: 13px; }
+  .rec-meal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 14px; margin-bottom: 6px;
+  }
+  /* 删除按钮：加大点击区域，手机上也好点 */
+  .rec-del {
+    background: var(--gray-light); border: 1px solid #e0e0e0; color: #999;
+    border-radius: 8px; font-size: 12px; padding: 6px 12px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+    -webkit-tap-highlight-color: transparent; transition: all .18s;
+  }
+  .rec-del:hover { background: var(--red-light); color: var(--red); border-color: var(--red); }
+  .rec-del.confirming {
+    background: var(--red); color: #fff; border-color: var(--red); font-weight: 600;
+  }
+
+  /* 按天切换：横向日期条 */
+  .day-strip {
+    display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px;
+    padding: 4px 2px 8px; scrollbar-width: none;
+  }
+  .day-strip::-webkit-scrollbar { display: none; }
+  .day-chip {
+    flex: 0 0 auto; width: 46px; padding: 8px 0; text-align: center;
+    background: #fff; border: 1px solid #eee; border-radius: 12px; cursor: pointer;
+    transition: all .18s; -webkit-tap-highlight-color: transparent;
+  }
+  .day-chip:hover { background: var(--green-light); }
+  .day-chip .dc-w { font-size: 11px; color: var(--gray); line-height: 1.3; }
+  .day-chip .dc-d { font-size: 15px; font-weight: 700; color: #333; line-height: 1.4; }
+  .day-chip .dc-dot {
+    width: 5px; height: 5px; border-radius: 50%; margin: 2px auto 0;
+    background: transparent;
+  }
+  .day-chip.has .dc-dot { background: var(--green); }
+  .day-chip.part .dc-dot { background: var(--orange); }
+  .day-chip.active {
+    background: var(--green); border-color: var(--green);
+    box-shadow: 0 2px 8px rgba(76,175,80,.3);
+  }
+  .day-chip.active .dc-w, .day-chip.active .dc-d { color: #fff; }
+  .day-chip.active.has .dc-dot, .day-chip.active.part .dc-dot { background: #fff; }
+  .day-chip.today { border-color: var(--green); border-width: 2px; }
+
+  .day-switch {
+    display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 16px;
+  }
+  .day-switch button {
+    background: #fff; border: 1px solid #ddd; border-radius: 20px;
+    padding: 8px 14px; font-size: 13px; color: #555; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; transition: all .18s;
+  }
+  .day-switch button:hover { background: var(--green-light); border-color: var(--green); color: var(--green-dark); }
+  .day-switch .date-text { font-size: 16px; font-weight: 700; color: var(--green-dark); min-width: 132px; text-align: center; }
+  .rec-tags { line-height: 2; }
+  .rec-tags span {
+    display: inline-block; padding: 2px 9px; border-radius: 6px;
+    margin: 2px 5px 2px 0; font-size: 12px; font-weight: 500;
+  }
+  .tag-carb { background: var(--orange-light); color: #E65100; }
+  .tag-protein { background: var(--red-light); color: #C62828; }
+  .tag-veggie { background: var(--green-light); color: var(--green-dark); }
+  .tag-fruit { background: var(--purple-light); color: var(--purple); }
+  .tag-nut { background: var(--blue-light); color: var(--blue); }
+
+
 
   .weekly-card {
     background: white;
@@ -410,63 +616,79 @@
 </head>
 <body>
 
-<div class="container">
-  <!-- 主页 -->
-  <div class="main-page">
-    <div class="header">
-      <h1>🥗 智能饮食搭配</h1>
-      <p>基于你的饮食笔记 · 科学搭配每一餐</p>
-    </div>
-
-    <div class="date-bar">
-      <button onclick="changeDate(-1)">◀</button>
-      <div class="date-text" id="dateText"></div>
-      <button onclick="changeDate(1)">▶</button>
-    </div>
-
-    <div class="meal-tabs">
-      <button class="meal-tab active" onclick="switchMeal('breakfast')">
-        <span class="icon">🌅</span> 早餐
-      </button>
-      <button class="meal-tab" onclick="switchMeal('lunch')">
-        <span class="icon">☀️</span> 午餐
-      </button>
-      <button class="meal-tab" onclick="switchMeal('dinner')">
-        <span class="icon">🌙</span> 晚餐
-      </button>
-    </div>
-
-    <div id="menuContainer"></div>
+<!-- ============ 页面1：搭配 ============ -->
+<div class="container view" id="pageMain">
+  <div class="header">
+    <h1>🥗 智能搭配</h1>
+    <p>只负责给你搭配，记录请到「记录」页</p>
   </div>
 
-  <!-- 记录页 -->
-  <div class="record-page" id="recordPage">
-    <div class="header">
-      <h1>📋 饮食记录</h1>
-      <p>你每一天的真实饮食</p>
-    </div>
-    <div id="recordList"></div>
+  <div class="date-bar">
+    <button onclick="changeDate(-1)">◀</button>
+    <div class="date-text" id="dateText"></div>
+    <button onclick="changeDate(1)">▶</button>
   </div>
 
-  <!-- 周报页 -->
-  <div class="weekly-page" id="weeklyPage">
-    <div class="header">
-      <h1>📊 周报分析</h1>
-      <p>本周饮食规律与健康建议</p>
-    </div>
-    <div id="weeklyContent"></div>
+  <div class="meal-tabs">
+    <button class="meal-tab active" data-meal="breakfast" onclick="switchMeal('breakfast')">
+      <span class="icon">🌅</span> 早餐
+    </button>
+    <button class="meal-tab" data-meal="lunch" onclick="switchMeal('lunch')">
+      <span class="icon">☀️</span> 午餐
+    </button>
+    <button class="meal-tab" data-meal="dinner" onclick="switchMeal('dinner')">
+      <span class="icon">🌙</span> 晚餐
+    </button>
   </div>
+
+  <div id="menuContainer"></div>
+</div>
+
+<!-- ============ 页面2：记录 ============ -->
+<div class="container view" id="pageRecord" style="display:none;">
+  <div class="header">
+    <h1>📋 饮食记录</h1>
+    <p>只显示你真实吃过的，不显示任何推荐</p>
+  </div>
+
+  <!-- 按天横向切换：直接点日期，不用翻周 -->
+  <div class="day-strip" id="dayStrip"></div>
+
+  <div class="day-switch">
+    <button onclick="changeRecordDay(-1)">◀ 前一天</button>
+    <div class="date-text" id="recordDayText"></div>
+    <button onclick="changeRecordDay(1)">后一天 ▶</button>
+  </div>
+
+  <div id="recordSummary"></div>
+  <div id="recordList"></div>
+</div>
+
+<!-- ============ 页面3：周报 ============ -->
+<div class="container view" id="pageWeekly" style="display:none;">
+  <div class="header">
+    <h1>📊 周报分析</h1>
+    <p>基于记录页的真实数据，分析这一周</p>
+  </div>
+
+  <div class="date-bar">
+    <button onclick="changeWeeklyWeek(-1)">◀</button>
+    <div class="date-text" id="weeklyWeekText"></div>
+    <button onclick="changeWeeklyWeek(1)">▶</button>
+  </div>
+
+  <div id="weeklyContent"></div>
 </div>
 
 <!-- 底部导航 -->
 <div class="bottom-nav">
-  <div class="nav-item active" onclick="switchPage('main')">
+  <div class="nav-item active" data-page="main" onclick="switchPage('main')">
     <span class="nav-icon">🍽️</span>搭配
   </div>
-  <div class="nav-item" onclick="switchPage('record')">
+  <div class="nav-item" data-page="record" onclick="switchPage('record')">
     <span class="nav-icon">📋</span>记录
   </div>
-  <div class="nav-item" onclick="switchPage('weekly')">
+  <div class="nav-item" data-page="weekly" onclick="switchPage('weekly')">
     <span class="nav-icon">📊</span>周报
   </div>
 </div>
@@ -481,34 +703,34 @@ const FOOD_DB = {
   // 主食类
   staple: {
     breakfast: [
-      { name: "荞麦面（荞麦粉≥50%）+ 水煮蛋", reason: "低GI主食开启一天，鸡蛋提供优质蛋白和胆碱", tags:["低GI","高蛋白"] },
-      { name: "杂粮饭小碗（白米+糙米+燕麦1:1）+ 无糖酸奶", reason: "抗性淀粉+益生菌，肠道友好", tags:["高纤维","益生菌"] },
+      { name: "荞麦面（荞麦粉≥50%）", reason: "低GI主食开启一天，芦丁+纤维饱腹持久", tags:["低GI","高纤维"] },
+      { name: "杂粮饭小碗（白米+糙米+燕麦1:1）＋无糖酸奶", reason: "抗性淀粉+益生菌，肠道友好", tags:["高纤维","益生菌"] },
       { name: "全麦面包（全麦粉≥50%）+ 煎蛋 + 番茄片", reason: "番茄红素脂溶性，搭配蛋黄中的脂肪吸收更好", tags:["抗炎","番茄红素"] },
-      { name: "燕麦粥（钢切燕麦）+ 蓝莓 + 奇亚籽（碾碎）", reason: "奇亚籽ALA极高+燕麦β-葡聚糖，抗炎通便双管齐下", tags:["Omega3","高纤维","抗炎"] },
-      { name: "红薯/紫薯 + 水煮蛋 + 无糖豆浆", reason: "紫薯花青素+豆浆植物蛋白，低升糖组合", tags:["花青素","植物蛋白"] },
-      { name: "莜面凉拌（黄瓜丝+胡萝卜丝+少许芝麻酱）", reason: "莜面高蛋白高纤维，凉拌少油", tags:["高纤维","低油"] },
+      { name: "燕麦粥（钢切燕麦）＋蓝莓＋奇亚籽（碾碎）", reason: "奇亚籽ALA极高+燕麦β-葡聚糖，抗炎通便双管齐下", tags:["Omega3","高纤维","抗炎"] },
+      { name: "红薯/紫薯 ＋无糖豆浆", reason: "紫薯花青素+豆浆植物蛋白，低升糖组合", tags:["花青素","植物蛋白"] },
+      { name: "莜面凉拌（黄瓜丝＋胡萝卜丝＋少许芝麻酱）", reason: "莜面高蛋白高纤维，凉拌少油", tags:["高纤维","低油"] },
       { name: "全麦饺子（韭菜鸡蛋馅，少油）", reason: "有菜有蛋有碳水，一顿搞定", tags:["均衡"] },
-      { name: "魔芋面 + 溏心蛋 + 焯菠菜", reason: "魔芋面几乎零热量，搭配鸡蛋和菠菜补铁补蛋白", tags:["超低卡","高铁"] },
+      { name: "魔芋面 ＋焯菠菜", reason: "魔芋面几乎零热量，配菠菜补铁补叶酸", tags:["超低卡","高纤维"] },
     ],
     lunch: [
-      { name: "杂粮饭（白米+藜麦+黑米）+ 清蒸秋刀鱼 + 蒜蓉西兰花", reason: "秋刀鱼EPA/DHA抗炎+西兰花萝卜硫素，一周1-2次深海鱼", tags:["EPA/DHA","抗炎","顶级搭配"] },
-      { name: "荞麦面 + 白灼虾 + 焯菠菜 + 芝麻油醋汁", reason: "虾高蛋白低脂锌硒丰富，荞麦面低GI", tags:["高蛋白","低脂","低GI"] },
-      { name: "薯饭（白米+红薯块）+ 香煎鸡胸肉 + 彩椒炒香菇", reason: "彩椒维C极高+香菇多糖免疫，鸡胸肉B6助代谢", tags:["维C炸弹","免疫"] },
-      { name: "豆饭（白米+红豆2:1）+ 番茄炒蛋 + 蒜蓉油麦菜", reason: "红豆增加蛋白和纤维，番茄熟吃番茄红素吸收好", tags:["植物蛋白","番茄红素"] },
-      { name: "全麦意面 + 瘦牛肉粒 + 芦笋 + 橄榄油", reason: "意面GI仅40-50，牛肉补铁锌，芦笋谷胱甘肽抗炎", tags:["低GI","高铁","抗炎"] },
-      { name: "杂粮饭 + 豆腐蒸虾仁 + 丝瓜炒蛋", reason: "豆制品+虾双重蛋白，丝瓜清热低卡", tags:["双蛋白","低卡"] },
-      { name: "菜饭（白米+胡萝卜+香菇+青菜）+ 香煎秋刀鱼", reason: "菜饭增加蔬菜体积感，秋刀鱼补充Omega3", tags:["Omega3","蔬菜丰富"] },
-      { name: "绿豆面 + 卤鸡胸肉 + 凉拌黄瓜木耳", reason: "绿豆面高蛋白低GI，黑木耳补铁", tags:["高蛋白","补铁"] },
+      { name: "杂粮饭（白米+藜麦+黑米）", reason: "藜麦是完全蛋白，黑米花青素，纤维翻倍", tags:["高纤维","花青素"] },
+      { name: "荞麦面（配芝麻油醋汁）", reason: "低GI+芦丁，油醋汁代替麻酱省下不少油", tags:["低GI","低油"] },
+      { name: "薯饭（白米+红薯块）", reason: "红薯β-胡萝卜素+钾，替代部分精米升糖更平缓", tags:["β-胡萝卜素","低升糖"] },
+      { name: "豆饭（白米+红豆2:1）", reason: "红豆让蛋白和纤维双高，升糖比白米饭慢一截", tags:["植物蛋白","高纤维"] },
+      { name: "全麦意面（杜兰小麦）", reason: "GI仅40-50，嚼劲足不容易吃过量，蛋白也高", tags:["低GI","高蛋白"] },
+      { name: "杂粮饭（白米+糙米+燕麦）", reason: "燕麦β-葡聚糖+糙米B族，饱腹感比白米饭强很多", tags:["高纤维","B族"] },
+      { name: "菜饭（白米+胡萝卜+香菇+青菜）", reason: "蔬菜撑起体积，同样一碗热量更低，胡萝卜配油更好吸收", tags:["低热量密度","蔬菜丰富"] },
+      { name: "绿豆面（配芝麻酱汁）", reason: "豆类面高蛋白低GI，比白面凉皮强太多", tags:["高蛋白","低GI"] },
     ],
     dinner: [
-      { name: "杂粮粥（少量）+ 清蒸豆腐 + 蒜蓉生菜 + 紫洋葱拌木耳", reason: "晚餐清淡，豆腐植物蛋白，紫洋葱槲皮素抗炎", tags:["清淡","抗炎","植物蛋白"] },
-      { name: "魔芋面 + 虾仁冬瓜汤 + 焯油麦菜", reason: "魔芋面零卡+冬瓜利水消肿，适合晚间减脂", tags:["超低卡","利水"] },
-      { name: "小份荞麦面 + 番茄鸡蛋汤 + 焯菠菜", reason: "荞麦面饱腹持久，番茄菠菜补铁补维C", tags:["低GI","补铁"] },
-      { name: "蒸红薯 + 豆腐味噌汤 + 凉拌黄瓜", reason: "红薯替代主食，味噌汤暖胃，晚餐清爽", tags:["低油","暖胃"] },
-      { name: "蔬菜汤（冬瓜+菌菇+番茄）+ 水煮蛋 + 小份杂粮饭", reason: "菌菇多糖免疫+冬瓜低卡，蛋白质靠鸡蛋兜底", tags:["免疫","低卡"] },
-      { name: "莜面凉拌（少油）+ 蒸蛋 + 拍黄瓜", reason: "莜面高纤维，蒸蛋好消化，晚餐负担小", tags:["易消化","低油"] },
-      { name: "小份米粉 + 白灼虾 + 大量青菜", reason: "米粉升糖中等，虾高蛋白，大量青菜增加饱腹感", tags:["均衡","高蛋白"] },
-      { name: "杂粮饭小半碗 + 清蒸茄子（蒜泥）+ 豆腐蒸蛋", reason: "茄子花青素抗炎，豆腐蒸蛋双重蛋白好消化", tags:["抗炎","双蛋白"] },
+      { name: "杂粮粥（小碗）", reason: "晚餐清淡好消化，粥别熬太烂否则GI会升高", tags:["清淡","易消化"] },
+      { name: "魔芋面", reason: "几乎零热量零碳水，晚上想吃面又不想要热量时用它", tags:["超低卡","零碳水"] },
+      { name: "小份荞麦面", reason: "低GI饱腹持久，晚上控制在干重50g以内", tags:["低GI","饱腹"] },
+      { name: "蒸红薯（小个）", reason: "替代精米当主食，花青素+纤维，甜味还能解馋", tags:["花青素","低油"] },
+      { name: "蔬菜汤（冬瓜+菌菇+番茄）+ 小份杂粮饭", reason: "菌菇多糖+番茄红素都溶在汤里，配一小份主食刚好", tags:["免疫","低卡"] },
+      { name: "莜面凉拌（少油）", reason: "燕麦面高蛋白高纤维，凉拌吃更扛饿，晚餐负担小", tags:["高纤维","低油"] },
+      { name: "小份米粉", reason: "无麸质，升糖中等，晚上配足蛋白和青菜就不会饿", tags:["无麸质","清淡"] },
+      { name: "杂粮饭（小半碗）", reason: "晚上主食减半，靠蔬菜和蛋白填满，抗性淀粉还有加成", tags:["控量","高纤维"] },
     ]
   },
 
@@ -569,6 +791,749 @@ const FOOD_DB = {
   ]
 };
 
+// ==================== 菜谱库：做法步骤 ====================
+// key 用「食材名」匹配，找不到就走通用做法兜底
+const RECIPE_DB = {
+  // ---------- 蛋类 ----------
+  "水煮蛋": {
+    time: "10分钟", difficulty: "零失败",
+    ingredients: ["鸡蛋 2个", "冷水没过鸡蛋", "盐 一小撮（防裂好剥）"],
+    steps: [
+      "鸡蛋放锅底，加冷水完全没过，加一小撮盐",
+      "大火煮开后立刻转小火，计时 7 分钟（溏心 6 分钟 / 全熟 9 分钟）",
+      "捞出马上丢进冷水冲 1 分钟，蛋壳一剥就掉"
+    ],
+    tips: "蛋黄表面发青是煮过头了，不是变质；冷藏最多放 5 天。"
+  },
+  "煎蛋": {
+    time: "5分钟", difficulty: "简单",
+    ingredients: ["鸡蛋 1-2个", "橄榄油或山茶油 半勺", "黑胡椒、盐"],
+    steps: [
+      "平底锅小火，刷薄薄一层油，油温别冒烟",
+      "打蛋入锅，蛋白边缘凝固后撒一点点盐",
+      "喜欢溏心就 1 分钟出锅，全熟则盖上盖子焖 30 秒"
+    ],
+    tips: "不粘锅可以完全不放油，用厨房纸擦一层即可。"
+  },
+  "蒸蛋": {
+    time: "12分钟", difficulty: "简单",
+    ingredients: ["鸡蛋 2个", "温水 蛋液的1.5倍（约35℃）", "盐、生抽、香油、葱花"],
+    steps: [
+      "鸡蛋打散加盐，倒入 1.5 倍温水搅匀，过筛去掉泡沫",
+      "碗上盖个盘子（防蒸汽滴出蜂窝），水开后中火蒸 10 分钟",
+      "出锅淋几滴生抽和香油，撒葱花"
+    ],
+    tips: "用温水不用冷水，蒸出来才嫩；过筛是零气孔的关键。"
+  },
+  "番茄炒蛋": {
+    time: "12分钟", difficulty: "简单",
+    ingredients: ["番茄 2个", "鸡蛋 3个", "双低菜籽油 1勺", "盐、糖 半小勺", "葱花"],
+    steps: [
+      "番茄顶部划十字，开水烫 30 秒剥皮，切滚刀块",
+      "鸡蛋打散加一小撮盐，热锅热油倒进去，凝固就盛出（别炒老）",
+      "锅里补一点油，下番茄中火炒 3 分钟，炒出红汁，加半小勺糖中和酸",
+      "倒回鸡蛋翻匀，加盐，出锅前撒葱花"
+    ],
+    tips: "番茄一定要炒出沙出汁，番茄红素是脂溶性的，这样吸收最好。"
+  },
+  "番茄鸡蛋汤": {
+    time: "10分钟", difficulty: "零失败",
+    ingredients: ["番茄 1个", "鸡蛋 1个", "葱花、盐、白胡椒", "香油 几滴"],
+    steps: [
+      "番茄切小块，锅中小火炒 2 分钟出汁",
+      "加水 400ml 煮开，转小火",
+      "鸡蛋打散，沿着筷子呈细线淋入滚汤，等 5 秒再推动，蛋花才漂亮",
+      "加盐、白胡椒，出锅滴几滴香油撒葱花"
+    ],
+    tips: "蛋液淋入后别马上搅，先定型再推，才是一缕缕的蛋花。"
+  },
+
+  // ---------- 燕麦 / 奇亚籽 ----------
+  "燕麦粥": {
+    time: "15分钟", difficulty: "零失败",
+    ingredients: ["钢切燕麦 40g", "水或牛奶 300ml", "奇亚籽 1小勺（碾碎）", "蓝莓、肉桂粉 可选"],
+    steps: [
+      "钢切燕麦加 3 倍水，大火煮开转小火，搅着煮 12-15 分钟",
+      "关火焖 3 分钟，稠度会自己上来",
+      "盛碗后撒碾碎的奇亚籽和蓝莓，可撒一点肉桂粉提味"
+    ],
+    tips: "钢切燕麦 GI 比即食燕麦片低很多；即食片煮 3 分钟就够，别煮同时间。"
+  },
+
+  // ---------- 面食 ----------
+  "荞麦面": {
+    time: "12分钟", difficulty: "简单",
+    ingredients: ["纯荞麦面 60g（干重）", "葱花、蒜末", "生抽 1勺、醋 1勺", "芝麻油 半勺", "配菜（黄瓜丝/焯菠菜）"],
+    steps: [
+      "水开下面，荞麦面不耐煮，按包装时间减 30 秒，捞起过一遍凉开水更弹",
+      "调汁：生抽1勺 + 醋1勺 + 蒜末 + 芝麻油半勺 + 2勺面汤",
+      "面拌汁，铺上配菜即可"
+    ],
+    tips: "看配料表：荞麦粉排第一且≥50%才有效，很多『荞麦面』只有 15%。"
+  },
+  "全麦意面": {
+    time: "15分钟", difficulty: "简单",
+    ingredients: ["全麦/杜兰小麦意面 60g", "盐 1小勺（煮面水）", "橄榄油 1勺", "蒜片、黑胡椒"],
+    steps: [
+      "大锅水加盐煮开，下意面按包装时间煮到 al dente（咬开有白芯）",
+      "留一勺面汤，沥干",
+      "锅里橄榄油炒香蒜片，下面和面汤翻 30 秒，撒黑胡椒"
+    ],
+    tips: "别把意面煮软烂，越有嚼劲 GI 越低，饱腹越久。"
+  },
+  "魔芋面": {
+    time: "5分钟", difficulty: "零失败",
+    ingredients: ["魔芋面 1袋", "开水", "生抽、醋、蒜末、辣椒油 按口味"],
+    steps: [
+      "魔芋面倒出，用开水冲 30 秒去掉碱味",
+      "彻底沥干（它出水多，不沥干会稀释味道）",
+      "按口味调汁拌匀"
+    ],
+    tips: "几乎零热量但也没营养，必须配够蛋白质和蔬菜，别只吃它。"
+  },
+  "莜面凉拌": {
+    time: "15分钟", difficulty: "简单",
+    ingredients: ["莜面 60g", "开水（和面用）", "黄瓜丝、胡萝卜丝", "芝麻酱 1小勺、醋、蒜末"],
+    steps: [
+      "莜面用滚开水烫面（一定要开水，凉水和不成团），揉成面团",
+      "搓成鱼鱼或压面后上锅蒸 8 分钟",
+      "晾凉，拌黄瓜丝胡萝卜丝，芝麻酱用醋和水澥开再拌"
+    ],
+    tips: "莜面高蛋白高纤维，凉拌比热吃更扛饿，适合夏天。"
+  },
+  "绿豆面": {
+    time: "12分钟", difficulty: "简单",
+    ingredients: ["绿豆面 60g", "黄瓜丝、木耳（泡发焯水）", "芝麻酱、醋、蒜"],
+    steps: [
+      "绿豆面煮 5-6 分钟，捞出过凉水防粘",
+      "木耳泡发后开水焯 2 分钟",
+      "全部拌一起，芝麻酱澥开调味"
+    ],
+    tips: "绿豆面蛋白高、GI 低，比白面凉皮强太多。"
+  },
+  "米粉": {
+    time: "12分钟", difficulty: "零失败",
+    ingredients: ["米粉 60g（干重）", "大量青菜", "配菜（白灼虾/鸡蛋）", "生抽、醋、蒜末、葱花"],
+    steps: [
+      "米粉温水泡 20 分钟至软，开水煮 2 分钟立刻捞出过凉（煮烂就糊了）",
+      "青菜另焯 30 秒，蛋白质配菜单独做好",
+      "米粉加生抽半勺、醋半勺、蒜末、葱花拌开，铺上配菜"
+    ],
+    tips: "米粉升糖中等，单吃容易饿——一定要配够蛋白质和一大把青菜。"
+  },
+  "杂粮饭": {
+    time: "50分钟（含浸泡）", difficulty: "零失败",
+    ingredients: ["白米 : 糙米/燕麦/藜麦/黑米 = 1:1", "水 比纯白米多 10-15%"],
+    steps: [
+      "杂粮提前泡 2 小时（赶时间用热水泡 30 分钟），否则口感夹生",
+      "和白米混匀，水加到米面上约一个指节",
+      "正常煮饭程序，煮好焖 10 分钟再开盖"
+    ],
+    tips: "煮好冷藏 4 小时以上再回热，会产生抗性淀粉，实际吸收热量更低。"
+  },
+  "薯饭": {
+    time: "45分钟", difficulty: "零失败",
+    ingredients: ["白米 1份", "红薯或紫薯 切成 1.5cm 小块（约占米量 1/3）"],
+    steps: [
+      "红薯去皮切小块，和淘好的米一起下锅",
+      "水量照常，不要太湿否则红薯会化",
+      "煮好后轻轻翻拌，让薯块散开"
+    ],
+    tips: "天然甜味能减少精米用量，花青素和纤维都补上。"
+  },
+  "豆饭": {
+    time: "50分钟", difficulty: "零失败",
+    ingredients: ["白米 : 红豆/绿豆/鹰嘴豆 = 2:1", "水 稍多"],
+    steps: [
+      "豆子提前泡一夜（鹰嘴豆至少 8 小时），先单独煮 15 分钟到半软",
+      "连豆汤一起加入淘好的米，补够水",
+      "正常煮饭，焖 10 分钟"
+    ],
+    tips: "豆子不先煮会硬得像石子；这招让米饭升糖更慢、蛋白更高。"
+  },
+  "菜饭": {
+    time: "40分钟", difficulty: "简单",
+    ingredients: ["白米 1份", "胡萝卜丁、香菇丁、青菜碎", "双低菜籽油 1勺", "盐"],
+    steps: [
+      "锅里一勺油，先把胡萝卜丁香菇丁炒香，加一点盐",
+      "倒入淘好的米和水，正常煮饭",
+      "最后 5 分钟铺上青菜碎，焖熟拌开"
+    ],
+    tips: "同样一碗饭体积更大、热量更低，最适合想吃饱又控量的时候。"
+  },
+  "蒸红薯": {
+    time: "30分钟", difficulty: "零失败",
+    ingredients: ["红薯或紫薯 200g"],
+    steps: ["洗净不去皮（保留纤维和风味），大的对半切", "上蒸锅水开后蒸 25-30 分钟，筷子能轻松穿透就好"],
+    tips: "别蒸太久，出水多了会变水塌塌、甜味流失。"
+  },
+
+  // ---------- 鱼虾 ----------
+  "清蒸秋刀鱼": {
+    time: "20分钟", difficulty: "简单",
+    ingredients: ["秋刀鱼 1条（约150g净肉）", "姜丝、葱段", "生抽 1勺、料酒 1勺", "橄榄油 几滴"],
+    steps: [
+      "秋刀鱼去头去内脏洗净，两面划两刀，抹一点料酒和盐腌 10 分钟",
+      "盘底铺姜丝葱段，鱼放上去，再撒一层姜丝",
+      "水开后上锅大火蒸 8-10 分钟（看鱼大小），别蒸过头",
+      "倒掉盘中腥水，铺新葱丝，淋生抽，浇一勺热油激香"
+    ],
+    tips: "冷冻秋刀鱼别室温慢慢化，提前一晚放冷藏解冻，肉质才不散。"
+  },
+  "香煎秋刀鱼": {
+    time: "15分钟", difficulty: "中等",
+    ingredients: ["秋刀鱼 1条", "盐、黑胡椒", "橄榄油或山茶油 1勺", "柠檬 可选"],
+    steps: [
+      "鱼擦干水分（关键，不然会溅油还会粘锅），两面抹盐和黑胡椒腌 10 分钟",
+      "中火，锅里一薄层油，鱼下锅后别动，煎 3-4 分钟到边缘泛金",
+      "翻面再煎 3 分钟，出锅挤几滴柠檬"
+    ],
+    tips: "少油煎同样能保住 EPA/DHA，比油炸强太多；鱼皮朝下先煎更完整。"
+  },
+  "白灼虾": {
+    time: "10分钟", difficulty: "零失败",
+    ingredients: ["虾 10只", "姜片、葱段、料酒 1勺", "蘸料：生抽 + 姜末 + 一点醋"],
+    steps: [
+      "锅里水加姜片葱段料酒，大火煮开",
+      "下虾，看到虾身弯成 C 形、通体变红就捞（约 2-3 分钟），别煮成 O 形就老了",
+      "立刻过一下冰水，肉质更弹，配蘸料吃"
+    ],
+    tips: "弯成 C 是刚好，卷成 O 就过火了——这是白灼虾唯一的技术点。"
+  },
+
+  // ---------- 鸡胸 / 牛肉 ----------
+  "香煎鸡胸肉": {
+    time: "20分钟", difficulty: "中等",
+    ingredients: ["鸡胸肉 120g", "黑胡椒、盐、蒜粉", "橄榄油 半勺", "生抽 1小勺（可选）"],
+    steps: [
+      "鸡胸横刀片成 1.5cm 厚（或捶松），厚薄不一是干柴的根源",
+      "两面抹盐、黑胡椒、蒜粉，腌 15 分钟；想更嫩加一小勺生抽抓匀",
+      "中火，油下锅，一面煎 3-4 分钟别翻动，翻面再 3 分钟",
+      "出锅静置 3 分钟再切，肉汁不会流光"
+    ],
+    tips: "『静置』这步最多人跳过，但它决定鸡胸是嫩还是柴。"
+  },
+  "卤鸡胸肉": {
+    time: "30分钟", difficulty: "零失败",
+    ingredients: ["鸡胸肉 1块", "生抽 2勺、老抽 半勺、八角 1个、姜片、料酒", "水 没过肉"],
+    steps: [
+      "所有材料下锅，水开后转小火",
+      "煮 20 分钟，关火后在卤汁里泡到温凉（这步入味）",
+      "捞出切片，冷藏可放 3 天，适合一次做多份"
+    ],
+    tips: "周末卤一块放冰箱，工作日拌面拌饭直接抓，最省事的高蛋白来源。"
+  },
+  "瘦牛肉快炒": {
+    time: "15分钟", difficulty: "中等",
+    ingredients: ["瘦牛肉 100g（逆纹切薄片）", "生抽 1勺、淀粉 1小勺、水 1勺", "双低菜籽油 1勺", "配菜（芦笋/彩椒）"],
+    steps: [
+      "牛肉逆着纹理切薄片，用生抽+淀粉+水抓匀，最后封一层油，腌 15 分钟",
+      "锅烧到冒烟再下油，牛肉下锅快速滑散，变色就盛出（约 1 分钟）",
+      "配菜炒熟，倒回牛肉，调味翻两下立刻出锅"
+    ],
+    tips: "逆纹切 + 上浆 + 大火快炒，三步做到位，瘦牛肉也不会嚼不动。"
+  },
+  "全麦意面配牛肉粒": {
+    time: "20分钟", difficulty: "中等",
+    ingredients: ["全麦意面 60g", "瘦牛肉粒 80g", "芦笋 5根", "橄榄油 1勺、黑胡椒、盐"],
+    steps: [
+      "意面盐水煮到 al dente，留一勺面汤",
+      "牛肉粒按上面方法上浆，大火快炒 1 分钟盛出",
+      "芦笋切段焯水 1 分钟，锅里橄榄油炒香",
+      "下面、牛肉、面汤翻匀，黑胡椒盐调味"
+    ],
+    tips: "一周牛肉最多 1 次——补铁锌效率高，但饱和脂肪也高，别贪。"
+  },
+
+  // ---------- 豆腐 / 豆制品 ----------
+  "清蒸豆腐": {
+    time: "12分钟", difficulty: "零失败",
+    ingredients: ["老豆腐 200g", "生抽 1勺、香油 几滴", "葱花、蒜末"],
+    steps: [
+      "豆腐切 1cm 厚片摆盘，撒一点点盐",
+      "水开后蒸 6-8 分钟，倒掉蒸出的水",
+      "淋生抽和香油，撒葱花蒜末"
+    ],
+    tips: "老豆腐比嫩豆腐钙和蛋白都高，减脂期优先选老豆腐。"
+  },
+  "豆腐蒸虾仁": {
+    time: "15分钟", difficulty: "简单",
+    ingredients: ["嫩豆腐 150g", "虾仁 6只", "生抽 1勺、姜丝、葱花"],
+    steps: [
+      "豆腐铺盘底，虾仁开背去虾线摆在豆腐上，撒姜丝",
+      "水开蒸 6-7 分钟，虾仁变红卷起就好",
+      "倒掉水，淋生抽，热油激香葱花"
+    ],
+    tips: "豆制品 + 海鲜双蛋白，热量低到离谱，饱腹感却很强。"
+  },
+  "豆腐味噌汤": {
+    time: "8分钟", difficulty: "零失败",
+    ingredients: ["豆腐 100g 切小丁", "味噌 1大勺", "裙带菜或海带 一小撮", "葱花"],
+    steps: [
+      "水 400ml 煮开，下豆腐丁和裙带菜煮 2 分钟",
+      "关火！把味噌放漏勺里用筷子搅散进汤（味噌不宜煮沸）",
+      "撒葱花，别再加盐了"
+    ],
+    tips: "味噌含盐高，一勺就够，煮沸会杀死风味和益生菌。"
+  },
+  "豆腐蒸蛋": {
+    time: "15分钟", difficulty: "简单",
+    ingredients: ["嫩豆腐 100g", "鸡蛋 2个", "温水、盐、生抽、香油"],
+    steps: [
+      "豆腐压碎铺在碗底",
+      "鸡蛋加 1.5 倍温水和盐打散，过筛倒进碗里",
+      "盖盘子，水开中火蒸 10 分钟，出锅淋生抽香油"
+    ],
+    tips: "双蛋白、极软嫩，胃不舒服或晚上想吃点轻的时最好用。"
+  },
+
+  // ---------- 蔬菜 ----------
+  "蒜蓉西兰花": {
+    time: "10分钟", difficulty: "零失败",
+    ingredients: ["西兰花 200g", "蒜 3瓣", "双低菜籽油 1勺", "盐"],
+    steps: [
+      "西兰花掰小朵，盐水泡 5 分钟冲净",
+      "开水焯 90 秒捞出（别超 2 分钟，萝卜硫素和脆感都会丢）",
+      "锅里一勺油炒香蒜末，下西兰花大火翻 1 分钟，加盐出锅"
+    ],
+    tips: "焯水时滴几滴油、加一点盐，颜色能保持翠绿不发黄。"
+  },
+  "菠菜": {
+    time: "6分钟", difficulty: "零失败",
+    ingredients: ["菠菜 200g", "蒜末、生抽、香油"],
+    steps: [
+      "菠菜洗净，开水焯 30-60 秒立刻捞出",
+      "挤干水分，加蒜末、生抽几滴、香油拌匀"
+    ],
+    tips: "焯水这一步不能省——菠菜草酸高，焯过才不影响钙铁吸收。"
+  },
+  "焯菠菜": {
+    time: "5分钟", difficulty: "零失败",
+    ingredients: ["菠菜 200g", "蒜末、生抽、香油"],
+    steps: ["水开下菠菜，焯 40 秒捞出过凉", "挤干水，蒜末+几滴生抽+香油拌匀"],
+    tips: "草酸溶于水，焯完的水别留着做汤。"
+  },
+  "蒜蓉油麦菜": {
+    time: "6分钟", difficulty: "零失败",
+    ingredients: ["油麦菜 200g", "蒜 4瓣", "双低菜籽油 1勺", "盐"],
+    steps: [
+      "油麦菜洗净切段，梗和叶分开放",
+      "大火热油，先下蒜末和菜梗炒 30 秒，再下叶子",
+      "叶子一塌就加盐出锅，全程不超过 2 分钟"
+    ],
+    tips: "出锅后可以淋两三滴橄榄油补多酚，但别用它来炒（烟点低）。"
+  },
+  "蒜蓉生菜": {
+    time: "5分钟", difficulty: "零失败",
+    ingredients: ["生菜 200g", "蒜末、蚝油 半勺（可选）、盐"],
+    steps: ["大火热油爆香蒜末", "生菜下锅猛火炒 40 秒，加盐（或半勺蚝油）立刻出锅"],
+    tips: "生菜出水快，炒久了就软塌发苦，宁生勿老。"
+  },
+  "彩椒炒香菇": {
+    time: "10分钟", difficulty: "简单",
+    ingredients: ["彩椒 1个（切块）", "香菇 5朵（切片）", "双低菜籽油 1勺", "生抽、盐"],
+    steps: [
+      "香菇先干锅煸 1 分钟逼出水分，再下油炒香",
+      "加彩椒大火炒 1 分钟，彩椒保持脆感就对了",
+      "生抽半勺、盐调味出锅"
+    ],
+    tips: "彩椒维C极高但怕久炒，最后下锅大火快翻才留得住。"
+  },
+  "丝瓜炒蛋": {
+    time: "10分钟", difficulty: "简单",
+    ingredients: ["丝瓜 1根（去皮滚刀块）", "鸡蛋 2个", "油 1勺", "盐、蒜末"],
+    steps: [
+      "鸡蛋炒散盛出",
+      "锅里下油炒蒜末，加丝瓜中火炒 3 分钟到出水变软",
+      "倒回鸡蛋，加盐翻匀出锅"
+    ],
+    tips: "丝瓜自己会出水，全程不用加水；炒到半透明就好，别烂。"
+  },
+  "紫洋葱拌木耳": {
+    time: "10分钟（含泡发）", difficulty: "简单",
+    ingredients: ["紫洋葱 半个（切细丝）", "黑木耳 一小把（泡发）", "醋 1勺、生抽 半勺、香油、蒜末"],
+    steps: [
+      "木耳冷水泡 1 小时，开水焯 2 分钟，过凉沥干",
+      "紫洋葱切细丝，用冰水泡 5 分钟去辛辣",
+      "两者混合，加醋、生抽、蒜末、香油拌匀"
+    ],
+    tips: "紫洋葱的槲皮素和花青素在紫皮里，别去皮太狠；生吃抗炎效果最好。"
+  },
+  "拍黄瓜": {
+    time: "5分钟", difficulty: "零失败",
+    ingredients: ["黄瓜 1根", "蒜末、醋 1勺、生抽 半勺、香油、一点糖"],
+    steps: [
+      "黄瓜用刀拍裂再切段（拍的和切的入味程度完全不同）",
+      "撒一点盐腌 3 分钟，倒掉出的水",
+      "加蒜末、醋、生抽、香油拌匀"
+    ],
+    tips: "腌出水这步别跳，不然拌完一盘汤。"
+  },
+  "凉拌黄瓜木耳": {
+    time: "10分钟", difficulty: "零失败",
+    ingredients: ["黄瓜 1根（拍块）", "木耳 泡发焯水", "蒜末、醋、生抽、香油"],
+    steps: ["木耳泡发后开水焯 2 分钟过凉", "黄瓜拍块，和木耳一起加调料拌匀"],
+    tips: "木耳补铁，和彩椒/黄瓜这类维C食材同吃，吸收率更高。"
+  },
+  "蒜泥茄子": {
+    time: "20分钟", difficulty: "简单",
+    ingredients: ["茄子 1根（长条切）", "蒜 4瓣（捣泥）", "生抽 1勺、醋 半勺、香油、葱花"],
+    steps: [
+      "茄子切条上锅蒸 12-15 分钟，蒸到筷子能轻松插透",
+      "晾凉后用手撕成条，摆盘",
+      "蒜泥+生抽+醋+香油调汁淋上，撒葱花"
+    ],
+    tips: "蒸而不炒，一盘茄子只花几滴香油——花青素留住了，油也省了。"
+  },
+  "芦笋": {
+    time: "8分钟", difficulty: "零失败",
+    ingredients: ["芦笋 5-6根", "盐、橄榄油 几滴", "黑胡椒"],
+    steps: [
+      "芦笋掰掉根部老硬部分（自然断在合适位置）",
+      "开水加盐焯 2 分钟捞出",
+      "淋几滴橄榄油，撒黑胡椒"
+    ],
+    tips: "白灼最能保住谷胱甘肽和叶酸，抗炎价值最高。"
+  },
+  "清蒸茄子": { time: "20分钟", difficulty: "简单",
+    ingredients: ["茄子 1根", "蒜泥、生抽、醋、香油"],
+    steps: ["茄子切条蒸 15 分钟至软", "撕成条，淋蒜泥汁（蒜泥+生抽+醋+香油）"],
+    tips: "茄子极吸油，蒸着吃热量只有炒着吃的零头。" },
+  "芥蓝": { time: "8分钟", difficulty: "零失败",
+    ingredients: ["芥蓝 200g", "姜丝、油 1勺、盐"],
+    steps: ["芥蓝切段，粗的掰开", "开水焯 1 分钟捞出，热油爆姜丝翻炒 1 分钟加盐"],
+    tips: "芥蓝钙含量在蔬菜里名列前茅，比牛奶好吸收。" },
+  "羽衣甘蓝": { time: "6分钟", difficulty: "零失败",
+    ingredients: ["羽衣甘蓝 100g（去硬梗撕片）", "橄榄油、柠檬汁、盐"],
+    steps: ["叶子撕小，加几滴油和一小撮盐，用手揉搓 1 分钟变软", "淋柠檬汁直接吃，或开水焯 30 秒"],
+    tips: "揉过之后涩味大减、口感变嫩，这是沙拉店不告诉你的动作。" },
+  "荷兰豆": { time: "6分钟", difficulty: "零失败",
+    ingredients: ["荷兰豆 150g（撕去两侧筋）", "蒜末、油 1勺、盐"],
+    steps: ["荷兰豆撕筋洗净", "大火热油炒 2 分钟，加盐出锅"],
+    tips: "撕筋这步别偷懒，不撕吃着全是渣。" },
+  "冬瓜汤": {
+    time: "15分钟", difficulty: "零失败",
+    ingredients: ["冬瓜 200g（切薄片）", "姜片", "盐、白胡椒、香油", "可加虾仁或菌菇"],
+    steps: [
+      "锅里 500ml 水加姜片煮开",
+      "下冬瓜片煮 8-10 分钟到半透明",
+      "加盐、白胡椒，滴几滴香油；有虾仁的话最后 2 分钟放"
+    ],
+    tips: "冬瓜几乎零热量又高钾利水，晚上水肿时喝一大碗特别舒服。"
+  },
+  "虾仁冬瓜汤": {
+    time: "15分钟", difficulty: "零失败",
+    ingredients: ["冬瓜 200g", "虾仁 8只", "姜片、盐、白胡椒、香油"],
+    steps: [
+      "水加姜片煮开，下冬瓜片煮 8 分钟",
+      "放虾仁再煮 2 分钟，虾变红卷起就关火",
+      "盐、白胡椒调味，滴香油"
+    ],
+    tips: "一锅里有蛋白有蔬菜有水分，晚上吃这一碗就够了。"
+  },
+  "菌菇汤": {
+    time: "15分钟", difficulty: "零失败",
+    ingredients: ["香菇/平菇/金针菇 共150g", "姜片、葱花", "盐、白胡椒、香油"],
+    steps: [
+      "菌菇撕小，干锅煸 2 分钟出香（不加油）",
+      "加水 500ml 和姜片，煮开后小火 8 分钟",
+      "盐、白胡椒调味，撒葱花滴香油"
+    ],
+    tips: "菌菇多糖是水溶性的，煮汤比炒着吃更能喝到；金针菇一定煮透。"
+  },
+  "蔬菜汤": {
+    time: "15分钟", difficulty: "零失败",
+    ingredients: ["冬瓜 100g", "菌菇 100g", "番茄 1个", "盐、白胡椒、香油"],
+    steps: [
+      "番茄切块先炒 2 分钟出汁",
+      "加冬瓜、菌菇和水 500ml，煮开后小火 10 分钟",
+      "盐和白胡椒调味，出锅滴香油"
+    ],
+    tips: "番茄先炒过，整锅汤的抗炎价值和味道都会上一个台阶。"
+  },
+  "番茄": { time: "10分钟", difficulty: "零失败",
+    ingredients: ["番茄 2个", "油 1勺", "糖 半小勺、盐"],
+    steps: ["番茄切块，热油中火炒 3-4 分钟到出红汁", "加盐和半小勺糖调味"],
+    tips: "番茄红素是脂溶性的，用油炒过吸收率比生吃高好几倍。" },
+  "香菇": { time: "8分钟", difficulty: "零失败",
+    ingredients: ["香菇 6朵", "油 1勺、生抽、蒜末"],
+    steps: ["香菇切片，干锅先煸出水", "下油和蒜末炒香，生抽调味"],
+    tips: "先干煸再放油，香菇香气会浓很多。" },
+  "油麦菜": { time: "5分钟", difficulty: "零失败",
+    ingredients: ["油麦菜 200g", "蒜末、油 1勺、盐"],
+    steps: ["大火热油爆蒜末", "油麦菜下锅炒 1 分半，加盐出锅"], tips: "宁生勿老。" },
+  "生菜": { time: "5分钟", difficulty: "零失败",
+    ingredients: ["生菜 200g", "蒜末、油 1勺、盐"],
+    steps: ["大火爆香蒜末", "生菜下锅猛火炒 40 秒加盐出锅"], tips: "炒久了发苦。" },
+  "丝瓜": { time: "8分钟", difficulty: "零失败",
+    ingredients: ["丝瓜 1根", "蒜末、油 1勺、盐"],
+    steps: ["丝瓜去皮切滚刀块", "热油炒蒜末，下丝瓜中火炒 3 分钟至软，加盐"],
+    tips: "不用加水，它自己会出汤。" },
+  "黄瓜": { time: "5分钟", difficulty: "零失败",
+    ingredients: ["黄瓜 1根", "蒜末、醋、生抽、香油"],
+    steps: ["黄瓜拍裂切段", "加蒜末、醋、生抽、香油拌匀"], tips: "拍的比切的更入味。" },
+  "金针菇": { time: "8分钟", difficulty: "零失败",
+    ingredients: ["金针菇 150g", "蒜末、葱花、生抽、油"],
+    steps: ["金针菇去根撕散", "热油炒蒜末，下金针菇炒 3 分钟至完全变软，生抽调味撒葱花"],
+    tips: "一定炒/煮到全熟，半生的金针菇会不舒服。" },
+
+  // ---------- 杂项 ----------
+  "全麦面包": {
+    time: "3分钟", difficulty: "零失败",
+    ingredients: ["全麦面包 1-2片（全麦粉≥50%且排配料表第一位）", "可选：番茄片、生菜、煎蛋"],
+    steps: [
+      "面包表面喷一点点水，平底锅或烤箱加热 2 分钟，口感会复活",
+      "夹番茄片、生菜、煎蛋就是完整一餐"
+    ],
+    tips: "看配料表：如果第一位是小麦粉、全麦粉只有 13%，那它就是白面包，减肥无效。"
+  },
+  "无糖酸奶": {
+    time: "1分钟", difficulty: "零失败",
+    ingredients: ["无糖酸奶 150-200g", "可加：蓝莓、碾碎的奇亚籽、南瓜籽"],
+    steps: ["直接吃，或加上蓝莓和一小勺碾碎奇亚籽拌匀"],
+    tips: "配料表只有『生牛乳+菌种』的最干净；风味酸奶含糖量常常接近可乐。"
+  },
+  "无糖豆浆": {
+    time: "15分钟（用豆浆机）", difficulty: "零失败",
+    ingredients: ["干黄豆 30g（提前泡一夜）", "水 400ml"],
+    steps: [
+      "泡好的黄豆加水放进豆浆机，选豆浆模式",
+      "打好不过滤（豆渣就是纤维，别扔）"
+    ],
+    tips: "自己打才能确认真的无糖；市售『原味豆浆』很多加了糖。"
+  },
+  "全麦饺子": {
+    time: "25分钟", difficulty: "中等",
+    ingredients: ["全麦饺子皮", "韭菜、鸡蛋、虾皮", "盐、香油、双低菜籽油"],
+    steps: [
+      "韭菜切碎先用香油拌（锁水不出汤），鸡蛋炒散晾凉",
+      "两者混合加盐和虾皮拌匀，包",
+      "水开下饺子，点两次凉水，浮起鼓肚就熟"
+    ],
+    tips: "韭菜先拌油再放盐，是饺子不出水不破皮的关键。"
+  },
+  "杂粮粥": {
+    time: "40分钟", difficulty: "零失败",
+    ingredients: ["杂粮 40g", "水 400ml"],
+    steps: ["杂粮提前泡 2 小时", "大火煮开转小火熬 30 分钟，搅几次防粘底"],
+    tips: "粥别熬太烂，越烂 GI 越高；晚餐想控糖就吃杂粮饭而不是粥。"
+  }
+};
+
+// 通用兜底做法（库里没有的食材不会让页面空白）
+const GENERIC_RECIPE = {
+  time: "10-15分钟", difficulty: "参考",
+  ingredients: ["主食材 按菜单份量", "双低菜籽油 1勺", "蒜末、盐、生抽"],
+  steps: [
+    "食材洗净切好，绿叶菜建议先焯水 30 秒到 1 分钟",
+    "锅里一勺双低菜籽油，中大火，蒜末爆香",
+    "下主食材快炒 1-3 分钟，加盐或少许生抽调味，立刻出锅"
+  ],
+  tips: "这道菜还没写专属做法，先按通用快炒来。想让我补上详细步骤，告诉我就行。"
+};
+
+// 菜单里的叫法 → 菜谱库 key
+const DISH_ALIAS = {
+  '红薯/紫薯': '蒸红薯', '紫薯': '蒸红薯', '红薯': '蒸红薯',
+  '小份荞麦面': '荞麦面', '小份米粉': '米粉', '小份杂粮饭': '杂粮饭',
+  '杂粮饭小半碗': '杂粮饭', '杂粮饭小碗': '杂粮饭',
+  '清蒸茄子': '蒜泥茄子', '蒸茄子': '蒜泥茄子',
+  '西兰花': '蒜蓉西兰花', '莜面': '莜面凉拌',
+  '秋刀鱼': '清蒸秋刀鱼', '鸡胸肉': '香煎鸡胸肉',
+  '瘦牛肉': '瘦牛肉快炒', '牛肉': '瘦牛肉快炒', '瘦牛肉粒': '瘦牛肉快炒',
+  '豆腐': '清蒸豆腐', '老豆腐': '清蒸豆腐',
+  '虾': '白灼虾', '虾仁': '白灼虾',
+  '冬瓜': '冬瓜汤', '米粉': '米粉',
+};
+
+// 去掉括号备注、「/」备选、份量前缀，得到干净菜名
+function normalizeDish(name) {
+  if (!name) return '';
+  let n = String(name).trim();
+  n = n.replace(/[（(][^）)]*[）)]/g, '');      // 括号说明（「荞麦粉≥50%」）
+  if (n.includes('/')) n = n.split('/')[0];      // 「红薯/紫薯」取前者
+  n = n.replace(/^(小份|小半碗|小碗|半碗|少量|一份|一盘|一碗|一小把|一把|几滴)/, '');
+  return n.trim();
+}
+
+// 提取「食材核心词」，用于判断两个菜名是不是同一份东西。
+// 「水煮蛋」→ 蛋、「番茄炒蛋」→ 番茄+蛋、「清蒸秋刀鱼」→ 秋刀鱼
+const COOK_WORDS = ['水煮','清蒸','香煎','蒜蓉','凉拌','卤','炒','蒸','煮','煎','拌',
+                    '烤','炖','白灼','焯','腌','酥','焖','炸'];
+const STOP_WORDS = ['小份','小碗','半碗','少量','一份','大量','少许','适量','主食','配菜',
+                    '片','块','丝','丁','碎','段','个','只','条','把','勺','克','g'];
+function dishTokens(name) {
+  let n = normalizeDish(name);
+  COOK_WORDS.forEach(w => { n = n.split(w).join(' '); });
+  STOP_WORDS.forEach(w => { n = n.split(w).join(' '); });
+  return n.split(/[\s+＋+、,，/（）()]+/).map(s => s.trim()).filter(s => s.length >= 1);
+}
+// 两菜名是否指向同一份食材（「水煮蛋」vs「鸡蛋」→ true）
+function sameFood(a, b) {
+  const ta = dishTokens(a), tb = dishTokens(b);
+  if (!ta.length || !tb.length) return false;
+  return ta.some(x => tb.includes(x)) || tb.some(x => ta.includes(x));
+}
+
+// 短名容易被「包含匹配」误伤（「鸡蛋」会命中「番茄鸡蛋汤」），只允许精确/显式映射
+const STRICT_NAMES = ['鸡蛋','豆腐','虾','虾仁','牛肉','香菇','番茄','黄瓜','生菜',
+                      '油麦菜','丝瓜','冬瓜','芦笋','芥蓝','荷兰豆','菠菜','西兰花',
+                      '金针菇','木耳','茄子','莜面'];
+
+function resolveDishKey(dishName) {
+  if (!dishName) return null;
+  if (RECIPE_DB[dishName]) return dishName;
+  if (DISH_ALIAS[dishName]) return DISH_ALIAS[dishName];
+  const n = normalizeDish(dishName);
+  if (!n) return null;
+  if (RECIPE_DB[n]) return n;
+  if (DISH_ALIAS[n]) return DISH_ALIAS[n];
+  if (STRICT_NAMES.includes(n)) return null;
+  let best = null;
+  Object.keys(RECIPE_DB).forEach(k => {
+    if (STRICT_NAMES.includes(k)) return;
+    if ((n.includes(k) || k.includes(n)) && (!best || k.length > best.length)) best = k;
+  });
+  return best;
+}
+
+// 蛋白做法按餐次区分：秋刀鱼早/晚清蒸、午香煎
+function proteinDishKey(proteinName, mealType) {
+  const n = normalizeDish(proteinName);
+  if (n.includes('秋刀鱼')) return (mealType === 'lunch') ? '香煎秋刀鱼' : '清蒸秋刀鱼';
+  if (n.includes('鸡胸')) return '香煎鸡胸肉';
+  if (n.includes('虾')) return '白灼虾';
+  if (n.includes('牛肉')) return '瘦牛肉快炒';
+  if (n.includes('豆腐')) return '清蒸豆腐';
+  if (n.includes('鸡蛋')) return '水煮蛋';
+  return null;
+}
+
+function getRecipe(dishName) {
+  const key = resolveDishKey(dishName);
+  return key ? RECIPE_DB[key] : GENERIC_RECIPE;
+}
+
+// ==================== 营养分析引擎 ====================
+// 把每道菜映射到营养角色，用于「这餐吃了什么营养」的拆解
+
+const NUTRITION_MAP = {
+  // 碳水
+  "荞麦面":      { role: "碳水", note: "低GI，富含芦丁+膳食纤维，饱腹持久" },
+  "全麦意面":    { role: "碳水", note: "GI仅40-50，杜兰小麦蛋白含量高" },
+  "魔芋面":      { role: "碳水", note: "几乎零热量，纯膳食纤维（葡甘露聚糖）" },
+  "绿豆面":      { role: "碳水", note: "高蛋白高纤维，升糖平缓" },
+  "莜面凉拌":    { role: "碳水", note: "燕麦面，高蛋白高纤维，β-葡聚糖" },
+  "莜面":        { role: "碳水", note: "燕麦面，高蛋白高纤维" },
+  "乌冬面":      { role: "碳水", note: "热量密度低，100g熟面约70大卡" },
+  "米粉":        { role: "碳水", note: "无麸质，升糖中等" },
+  "杂粮饭":      { role: "碳水", note: "糙米/黑米/燕麦，B族维生+纤维翻倍" },
+  "薯饭":        { role: "碳水", note: "红薯块，β-胡萝卜素+钾，升糖平缓" },
+  "豆饭":        { role: "碳水", note: "红豆绿豆，植物蛋白+纤维双高" },
+  "菜饭":        { role: "碳水", note: "蔬菜撑体积，同碗饭热量更低" },
+  "蒸红薯":      { role: "碳水", note: "花青素（紫薯）+膳食纤维+钾" },
+  "红薯":        { role: "碳水", note: "β-胡萝卜素+纤维，替代精米首选" },
+  "紫薯":        { role: "碳水", note: "花青素抗氧化+纤维" },
+  "全麦面包":    { role: "碳水", note: "全麦粉≥50%才算，B族维生+纤维" },
+  "燕麦粥":      { role: "碳水", note: "β-葡聚糖延缓血糖，镁+锰" },
+  "杂粮粥":      { role: "碳水", note: "膳食纤维，但熬太烂GI会升高" },
+  "全麦饺子":    { role: "碳水", note: "全麦皮+菜馅，一顿有菜有碳有蛋" },
+
+  // 蛋白
+  "清蒸秋刀鱼":  { role: "蛋白质", note: "EPA+DHA（Omega3）抗炎，维D+硒，对内分泌友好" },
+  "香煎秋刀鱼":  { role: "蛋白质", note: "EPA+DHA+维D+硒；少油煎保住Omega3" },
+  "秋刀鱼":      { role: "蛋白质", note: "深海鱼，EPA/DHA抗炎，维D丰富" },
+  "鸡胸肉":      { role: "蛋白质", note: "极高蛋白极低脂，B6助蛋白代谢与情绪，镁锌偏少" },
+  "香煎鸡胸肉":  { role: "蛋白质", note: "B6丰富（蛋白代谢、情绪调节），磷+硒" },
+  "卤鸡胸肉":    { role: "蛋白质", note: "高蛋白低脂，提前做好最省事的蛋白来源" },
+  "白灼虾":      { role: "蛋白质", note: "锌+硒丰富，对皮肤免疫友好，嘌呤中等" },
+  "虾":          { role: "蛋白质", note: "高蛋白低脂，锌硒+碘" },
+  "瘦牛肉":      { role: "蛋白质", note: "血红素铁+锌极丰富，B12充足；缺铁乏力长痘首选" },
+  "瘦牛肉快炒":  { role: "蛋白质", note: "血红素铁吸收率高，锌+B12+肌酸" },
+  "豆腐蒸虾仁":  { role: "蛋白质", note: "双蛋白：豆腐钙+异黄酮，虾锌硒" },
+  "清蒸豆腐":    { role: "蛋白质", note: "植物蛋白+钙+镁，异黄酮（植物雌激素）" },
+  "豆腐":        { role: "蛋白质", note: "植物蛋白+钙+异黄酮" },
+  "豆腐味噌汤":  { role: "蛋白质", note: "大豆异黄酮+益生菌（不煮沸才有）+钾" },
+  "豆腐蒸蛋":    { role: "蛋白质", note: "双蛋白：豆腐钙+鸡蛋胆碱B2，极好消化" },
+  "鸡蛋":        { role: "蛋白质", note: "完全蛋白+胆碱+B2+B7生物素+硒+叶黄素" },
+  "水煮蛋":      { role: "蛋白质", note: "完全蛋白+胆碱+硒+B12，生物素在蛋黄" },
+  "煎蛋":        { role: "蛋白质", note: "蛋白+胆碱，配番茄同吃番茄红素吸收更好" },
+  "蒸蛋":        { role: "蛋白质", note: "完全蛋白，软嫩好消化，胃酸不足时优选" },
+  "番茄炒蛋":    { role: "蛋白质", note: "鸡蛋蛋白+番茄番茄红素（脂溶性，靠蛋黄脂肪吸收）" },
+  "无糖酸奶":    { role: "蛋白质", note: "益生菌+钙+完全蛋白，乳糖不耐受可选无乳糖款" },
+  "无糖豆浆":    { role: "蛋白质", note: "植物蛋白+大豆异黄酮+钾，不滤渣保留纤维" },
+
+  // 蔬菜
+  "西兰花":      { role: "蔬菜", note: "萝卜硫素（强抗氧化抗炎）+维C+叶酸+钙" },
+  "蒜蓉西兰花":  { role: "蔬菜", note: "萝卜硫素+维C+叶酸+钙，焯不过2分钟才留得住" },
+  "菠菜":        { role: "蔬菜", note: "铁+叶酸+镁+β-胡萝卜素+叶黄素；草酸高，必焯水" },
+  "焯菠菜":      { role: "蔬菜", note: "叶酸+镁+叶黄素，焯水去草酸后钙铁才好吸收" },
+  "油麦菜":      { role: "蔬菜", note: "膳食纤维+维C+钾" },
+  "蒜蓉油麦菜":  { role: "蔬菜", note: "维C+钾+膳食纤维，大蒜素抗菌" },
+  "生菜":        { role: "蔬菜", note: "维C+B族+膳食纤维" },
+  "蒜蓉生菜":    { role: "蔬菜", note: "维C+B族+纤维，热量极低" },
+  "紫洋葱":      { role: "蔬菜", note: "槲皮素（维P，辅助维C）+花青素，抗氧化抗炎" },
+  "紫洋葱拌木耳":{ role: "蔬菜", note: "槲皮素+木耳多糖+铁，生吃抗炎效果最好" },
+  "彩椒":        { role: "蔬菜", note: "维C含量蔬菜前列+类胡萝卜素，生熟皆可" },
+  "彩椒炒香菇":  { role: "蔬菜", note: "彩椒维C+香菇多糖（免疫调节）+B族+钾" },
+  "香菇":        { role: "蔬菜", note: "香菇多糖（免疫调节）+B族+钾+膳食纤维" },
+  "金针菇":      { role: "蔬菜", note: "几丁质纤维+B族，必熟透" },
+  "芦笋":        { role: "蔬菜", note: "谷胱甘肽+叶酸+抗氧化，抗炎优质菜" },
+  "芥蓝":        { role: "蔬菜", note: "维C+钙+萝卜硫素，抗炎强" },
+  "羽衣甘蓝":    { role: "蔬菜", note: "β-胡萝卜素+维K（凝血护骨）+抗氧化物" },
+  "荷兰豆":      { role: "蔬菜", note: "维C+膳食纤维，脆嫩低卡" },
+  "番茄":        { role: "蔬菜", note: "番茄红素（脂溶性，熟吃吸收好）+维C+钾" },
+  "番茄鸡蛋汤":  { role: "蔬菜", note: "番茄红素+维C+钾，加蛋后脂溶性成分吸收更好" },
+  "丝瓜":        { role: "蔬菜", note: "膳食纤维+B族+黏液多糖" },
+  "丝瓜炒蛋":    { role: "蔬菜", note: "黏液多糖+维C，清淡利湿低卡" },
+  "冬瓜":        { role: "蔬菜", note: "高钾利水消水肿，几乎无热量，减脂煮汤首选" },
+  "冬瓜汤":      { role: "蔬菜", note: "高钾+丙醇二酸，利水消水肿，几乎零热量" },
+  "虾仁冬瓜汤":  { role: "蔬菜", note: "冬瓜高钾利水+虾锌硒，一锅有蛋白有菜" },
+  "菌菇汤":      { role: "蔬菜", note: "菌菇多糖（免疫调节）+B族+钾，煮汤最能析出" },
+  "蔬菜汤":      { role: "蔬菜", note: "菌菇多糖+番茄红素+冬瓜钾，低卡又暖胃" },
+  "黄瓜":        { role: "蔬菜", note: "水分极高+丙醇二酸+少量维C" },
+  "拍黄瓜":      { role: "蔬菜", note: "水分+丙醇二酸，大蒜素抗菌" },
+  "凉拌黄瓜木耳":{ role: "蔬菜", note: "木耳铁+黄瓜丙醇二酸，维C同吃提升铁吸收" },
+  "蒜泥茄子":    { role: "蔬菜", note: "花青素+多酚（抗炎），蒸着吃几乎不用油" },
+  "清蒸茄子":    { role: "蔬菜", note: "茄子皮花青素+多酚抗炎；蒸法比炒省油九成" },
+  "木耳":        { role: "蔬菜", note: "非血红素铁+膳食纤维+多糖，配维C吸收更好" },
+
+  // 水果
+  "苹果":        { role: "水果", note: "果胶（可溶性纤维）+槲皮素，GI温和饱腹强" },
+  "蓝莓":        { role: "水果", note: "花青素优等生，抗炎顶级+维C" },
+  "柚子":        { role: "水果", note: "维C高+类黄酮，升糖慢；⚠️会影响部分药物代谢" },
+  "西柚":        { role: "水果", note: "维C+类黄酮+柚皮素；⚠️服降压/他汀类药物禁食" },
+  "猕猴桃":      { role: "水果", note: "维C很高+膳食纤维+猕猴桃蛋白酶，助通便" },
+  "圣女果":      { role: "水果", note: "番茄红素+维C，热量极低" },
+  "草莓":        { role: "水果", note: "花青素+多酚抗炎，维C高，GI低" },
+  "雪莲果":      { role: "水果", note: "菊糖（益生元）通便一流，低热量低升糖；性寒勿过量" },
+  "香蕉（偏青）":{ role: "水果", note: "抗性淀粉多+镁+钾，对胰岛素友好" },
+  "香蕉":        { role: "水果", note: "钾+镁丰富，偏青时抗性淀粉更多、升糖更慢" },
+
+  // 坚果
+  "核桃":        { role: "坚果", note: "ALA（植物Omega3）高，平衡炎症；脂肪高控量，易哈喇需冷藏" },
+  "南瓜籽":      { role: "坚果", note: "锌+镁丰富（助眠、稳神经），少量ALA" },
+  "奇亚籽":      { role: "坚果", note: "ALA极高，Omega6:3≈1:3抗炎优等；可溶性纤维爆炸+钙；必须碾碎" },
+  "亚麻籽":      { role: "坚果", note: "ALA天花板+木酚素（植物雌激素）抗氧化；必须碾碎，不可高温久炒，冷藏" },
+};
+
+function getNutrition(dishName) {
+  if (!dishName) return null;
+  if (NUTRITION_MAP[dishName]) return NUTRITION_MAP[dishName];
+  const n = normalizeDish(dishName);
+  if (!n) return null;
+  if (NUTRITION_MAP[n]) return NUTRITION_MAP[n];
+  const rk = resolveDishKey(dishName);              // 先转标准菜名，再查营养
+  if (rk && NUTRITION_MAP[rk]) return NUTRITION_MAP[rk];
+  if (STRICT_NAMES.includes(n)) return null;        // 短名不猜，宁缺毋错
+  let best = null;
+  Object.keys(NUTRITION_MAP).forEach(k => {
+    if (STRICT_NAMES.includes(k)) return;
+    if ((n.includes(k) || k.includes(n)) && (!best || k.length > best.length)) best = k;
+  });
+  return best ? NUTRITION_MAP[best] : null;
+}
+
 // ==================== 周频率追踪 ====================
 const WEEKLY_TARGETS = {
   fish: { target: 2, label: "深海鱼（秋刀鱼）", icon: "🐟" },
@@ -586,6 +1551,8 @@ let state = {
   currentDate: new Date(),
   currentMeal: 'breakfast',
   currentPage: 'main',
+  recordOffset: 0,     // 记录页自己看的是哪一周（0=本周）
+  weeklyOffset: 0,     // 周报页自己看的是哪一周（0=本周）
   // 记录: { "2026-12-03": { breakfast: {...}, lunch: {...}, dinner: {...} } }
   records: JSON.parse(localStorage.getItem('dietRecords') || '{}'),
   // 本周已生成的菜单缓存（避免同天反复刷新变化太大）
@@ -616,9 +1583,23 @@ function getWeekDates() {
 
 // ==================== 智能搭配逻辑 ====================
 
-function getWeekContext() {
-  // 分析本周已吃记录，返回各蛋白源的次数
-  const weekDates = getWeekDates();
+// 兼容旧版本把 主食/蛋白/蔬菜 存成纯字符串的记录
+function normalizeRecord(r) {
+  if (!r || typeof r !== 'object') return r;
+  const fix = x => (typeof x === 'string' ? { name: x } : x);
+  if (typeof r.protein === 'string') r.protein = { name: r.protein };
+  if (r.protein && !r.protein.name) r.protein = { name: String(r.protein) };
+  if (typeof r.staple === 'string') r.staple = { name: r.staple };
+  if (typeof r.veggies === 'string') r.veggies = [{ name: r.veggies }];
+  if (Array.isArray(r.veggies)) r.veggies = r.veggies.map(fix);
+  ['fruit','nut','oil'].forEach(k => { if (typeof r[k] === 'string') r[k] = { name: r[k] }; });
+  return r;
+}
+
+/* dates 可传入任意 7 天日期数组；不传则按搭配页当前日期所在周统计 */
+function getWeekContext(dates) {
+  // 分析指定周的已吃记录，返回各蛋白源的次数
+  const weekDates = dates || getWeekDates();
   const context = {
     fish: 0, chicken: 0, shrimp: 0, beef: 0, tofu: 0,
     darkGreens: 0, nuts: 0, omega3: 0,
@@ -632,34 +1613,38 @@ function getWeekContext() {
     ['breakfast','lunch','dinner'].forEach(meal => {
       if (dayRecord[meal]) {
         context.totalMeals++;
-        const r = dayRecord[meal];
+        const r = normalizeRecord(dayRecord[meal]);
+        dayRecord[meal] = r;
         // 检查蛋白质
         if (r.protein) {
-          context.eatenProteins.push(r.protein);
-          if (r.protein.includes('秋刀鱼') || r.protein.includes('鱼')) context.fish++;
-          if (r.protein.includes('鸡胸')) context.chicken++;
-          if (r.protein.includes('虾')) context.shrimp++;
-          if (r.protein.includes('牛肉')) context.beef++;
-          if (r.protein.includes('豆腐')) { context.tofu++; context.omega3++; }
-          if (r.protein.includes('鸡蛋') && r.protein.includes('秋刀鱼')) context.omega3++;
+          const pn = r.protein.name || String(r.protein);
+          context.eatenProteins.push(pn);
+          if (pn.includes('秋刀鱼') || pn.includes('鱼')) context.fish++;
+          if (pn.includes('鸡胸')) context.chicken++;
+          if (pn.includes('虾')) context.shrimp++;
+          if (pn.includes('牛肉')) context.beef++;
+          if (pn.includes('豆腐')) { context.tofu++; context.omega3++; }
+          if (pn.includes('鸡蛋') && pn.includes('秋刀鱼')) context.omega3++;
         }
-        // 检查蔬菜
         if (r.veggies) {
-          context.eatenVeggies.push(...r.veggies);
-          const greens = ['菠菜','油麦菜','西兰花','芥蓝','羽衣甘蓝','生菜','上海青'];
-          r.veggies.forEach(v => {
-            if (greens.some(g => v.includes(g))) context.darkGreens++;
+          const names = r.veggies.map(v => v.name || String(v));
+          context.eatenVeggies.push(...names);
+          names.forEach(v => {
+            if (v.includes('菠菜') || v.includes('西兰花') || v.includes('芥蓝') ||
+                v.includes('羽衣甘蓝') || v.includes('油麦菜')) context.darkGreens++;
           });
         }
-        // 坚果
-        if (r.nuts) { context.nuts++; context.omega3++; }
-        // 主食
-        if (r.staple) context.eatenStaples.push(r.staple);
+        if (r.staple) context.eatenStaples.push(r.staple.name || String(r.staple));
       }
     });
   });
 
   return context;
+}
+
+// 把记录里的 蛋白/蔬菜/主食 统一取成名称字符串数组（兼容早期存成纯字符串的旧记录）
+function namesOf(arr) {
+  return (arr || []).map(x => (typeof x === 'string' ? x : (x && x.name) || '')).filter(Boolean);
 }
 
 function smartPick(mealType) {
@@ -706,7 +1691,7 @@ function smartPick(mealType) {
   ['breakfast','lunch','dinner'].forEach(m => {
     if (dayRecord[m] && dayRecord[m].protein) todayProteins.push(dayRecord[m].protein);
   });
-  proteinPool = proteinPool.filter(p => !todayProteins.some(tp => tp.includes(p.name)));
+  proteinPool = proteinPool.filter(p => !namesOf(todayProteins).some(tn => tn.includes(p.name) || p.name.includes(tn)));
 
   if (proteinPool.length === 0) proteinPool = FOOD_DB.proteins;
   const protein = proteinPool[Math.floor(Math.random() * proteinPool.length)];
@@ -717,7 +1702,10 @@ function smartPick(mealType) {
   ['breakfast','lunch','dinner'].forEach(m => {
     if (dayRecord[m] && dayRecord[m].staple) todayStaples.push(dayRecord[m].staple);
   });
-  staplePool = staplePool.filter(s => !todayStaples.some(ts => ts.includes(s.name.split('+')[0].split('（')[0])));
+  staplePool = staplePool.filter(s => {
+    const sn = s.name.split('+')[0].split('（')[0];
+    return !namesOf(todayStaples).some(tn => tn.includes(sn) || sn.includes(tn));
+  });
   if (staplePool.length === 0) staplePool = FOOD_DB.staple[mealType];
   const staple = staplePool[Math.floor(Math.random() * staplePool.length)];
 
@@ -783,20 +1771,24 @@ function smartPick(mealType) {
 
 // ==================== 渲染 ====================
 
-function renderMenu() {
+let _currentMenu = null;
+
+function renderMenuPage() {
   const container = document.getElementById('menuContainer');
+  if (!container) return;
   const dateKey = getDateKey(state.currentDate);
   const dayRecord = state.records[dateKey] || {};
+  let menu, isConfirmed = false;
 
-  // 如果今天这个餐次已经确认吃过了，显示已确认的
   if (dayRecord[state.currentMeal] && dayRecord[state.currentMeal].confirmed) {
-    container.innerHTML = renderMenuCard(dayRecord[state.currentMeal], true);
-    return;
+    menu = dayRecord[state.currentMeal];
+    isConfirmed = true;
+  } else {
+    // 已有未确认的推荐就沿用，避免切 Tab / 点按钮时内容乱跳
+    menu = _currentMenu || smartPick(state.currentMeal);
   }
-
-  // 生成新菜单
-  const menu = smartPick(state.currentMeal);
-  container.innerHTML = renderMenuCard(menu, false);
+  _currentMenu = menu;
+  container.innerHTML = renderMenuCard(menu, isConfirmed);
 }
 
 function renderMenuCard(menu, isConfirmed) {
@@ -806,72 +1798,13 @@ function renderMenuCard(menu, isConfirmed) {
   let html = `
     <div class="menu-card">
       <div class="menu-title">${mealEmoji} 今日${mealName}推荐</div>
+      ${renderShoppingList(menu)}
+      ${renderAnalysis(menu)}
+      <button class="toggle-recipes" onclick="toggleRecipes()">👨‍🍳 展开制作方法</button>
+      <div id="recipeArea" style="display:none;">${renderRecipes(menu)}</div>
+      ${renderNutritionTip(menu)}
   `;
 
-  // 主食
-  html += `
-    <div class="menu-section section-staple">
-      <div class="label">🍚 主食</div>
-      <div class="content">${menu.staple.name}</div>
-      <div class="reason">${menu.staple.reason}</div>
-    </div>
-  `;
-
-  // 蛋白质
-  html += `
-    <div class="menu-section section-protein">
-      <div class="label">🥩 蛋白质</div>
-      <div class="content">${menu.protein.name}（${menu.protein.portion}）</div>
-      <div class="reason">${menu.protein.benefit} · 建议：${menu.protein.cook}</div>
-    </div>
-  `;
-
-  // 蔬菜
-  menu.veggies.forEach(v => {
-    html += `
-      <div class="menu-section section-veggie">
-        <div class="label">🥬 蔬菜</div>
-        <div class="content">${v.name}</div>
-        <div class="reason">${v.benefit} · ${v.prep}</div>
-      </div>
-    `;
-  });
-
-  // 水果
-  if (menu.fruit) {
-    html += `
-      <div class="menu-section section-fruit">
-        <div class="label">🍎 水果（加餐）</div>
-        <div class="content">${menu.fruit.name}（${menu.fruit.portion}）</div>
-        <div class="reason">${menu.fruit.benefit} · ${menu.fruit.timing}</div>
-      </div>
-    `;
-  }
-
-  // 坚果
-  if (menu.nut) {
-    html += `
-      <div class="menu-section section-nut">
-        <div class="label">🥜 坚果</div>
-        <div class="content">${menu.nut.name}（${menu.nut.portion}）</div>
-        <div class="reason">${menu.nut.benefit} · ${menu.nut.note}</div>
-      </div>
-    `;
-  }
-
-  // 用油提示
-  html += `
-    <div class="menu-section section-oil">
-      <div class="label">🫒 建议用油</div>
-      <div class="content">${menu.oil.name}</div>
-      <div class="reason">${menu.oil.use} · ${menu.oil.benefit}</div>
-    </div>
-  `;
-
-  // 营养提示
-  html += renderNutritionTip(menu);
-
-  // 按钮
   if (!isConfirmed) {
     html += `
       <div class="btn-group">
@@ -890,6 +1823,256 @@ function renderMenuCard(menu, isConfirmed) {
   html += `</div>`;
   return html;
 }
+
+/* ========== 模块1：这顿吃什么（具体清单） ========== */
+function renderShoppingList(menu) {
+  menu = normalizeRecord(menu);
+  const items = [];
+  const push = (cls, emoji, main, qty) => items.push({cls, emoji, main, qty});
+
+  const stapleQty = menu.staple.name.includes('魔芋') ? '1袋'
+                  : menu.staple.name.includes('面') || menu.staple.name.includes('意面') ? '干重60g'
+                  : menu.staple.name.includes('粥') ? '杂粮40g'
+                  : menu.staple.name.includes('红薯') || menu.staple.name.includes('紫薯') ? '200g'
+                  : menu.staple.name.includes('面包') ? '1-2片'
+                  : '一小碗（熟重约120g）';
+  // 主食名常自带搭配（「荞麦面（荞麦粉≥50%）+ 水煮蛋」）：
+  // 只取主食本体并剥掉括号说明；「+」后的搭配单独列，避免鸡蛋出现两遍
+  // 先把括号内容占位保护起来，再按「+」拆，最后还原。
+  // 否则「杂粮饭（白米+藜麦+黑米）」会被里面的加号切碎成「藜麦」「黑米）」
+  const holders = [];
+  const sheltered = menu.staple.name.replace(/（[^）]*）/g, m => {
+    holders.push(m); return '@@H' + (holders.length - 1) + '@@';
+  });
+  const primary = sheltered.split('＋')[0];            // 主食本体
+  const secondary = sheltered.split('＋').slice(1).join('+').split('+').filter(Boolean);
+  const parts = [primary, ...secondary].map(s => {
+    let t = s.replace(/@@H(\d+)@@/g, (_, i) => holders[+i]);   // 还原括号
+    return normalizeDish(t);
+  }).filter(Boolean);
+  // 主食名只显示本体（「燕麦粥＋蓝莓＋奇亚籽」里的搭配另有归属）
+  const stapleDisplay = primary.replace(/@@H(\d+)@@/g, (_, i) => holders[+i]).trim();
+  const stapleMain = (parts[0] && normalizeDish(parts[0])) || normalizeDish(menu.staple.name);
+  // 搭配里若已包含主食本体同款蛋白（如「荞麦面+水煮蛋」而蛋白正好是鸡蛋），不再重复列
+  // 「+」前的整串就是主食本体：像「杂粮饭（白米+藜麦+黑米）+ 清蒸秋刀鱼 + 蒜蓉西兰花」
+  // 括号保护后 parts[0] 仍是「杂粮饭」，所以搭配 = parts 里除 parts[0] 之外的部分
+  const proteinBase = normalizeDish(menu.protein.name);
+  const vegNames = menu.veggies.map(v => normalizeDish(v.name));
+  const stapleCombo = parts.slice(1).filter(c => {
+    if (c === stapleMain || stapleMain.includes(c)) return false;   // 主食自身组成，不是搭配
+    if (sameFood(c, menu.protein.name)) return false;              // 和蛋白模块同一份（水煮蛋=鸡蛋）
+    if (vegNames.some(vn => sameFood(c, vn))) return false;        // 蔬菜模块已列
+    if (sameFood(c, stapleMain)) return false;                     // 主食本体自己
+    if (/^(大量|少许|一小把|几片|适量)/.test(c)) return false;       // 泛称，不进清单
+    return true;
+  });
+  push('dot-staple', '🍚', stapleDisplay || stapleMain, stapleQty);
+
+  push('dot-protein', '🥩', menu.protein.name, menu.protein.portion);
+  const FRUIT_WORDS = ['蓝莓','草莓','苹果','香蕉','猕猴桃','柚子','西柚','圣女果','雪莲果','橙','梨'];
+  const NUT_WORDS = ['奇亚籽','亚麻籽','核桃','南瓜籽','芝麻'];
+  const extraNames = [];
+  if (menu.fruit) extraNames.push(normalizeDish(menu.fruit.name));
+  if (menu.nut) extraNames.push(normalizeDish(menu.nut.name));
+  stapleCombo.forEach(c => {
+    if (extraNames.some(en => sameFood(c, en))) return;         // 加餐模块已列
+    const isFruit = FRUIT_WORDS.some(w => c.includes(w));
+    const isNut = NUT_WORDS.some(w => c.includes(w));
+    const isDrink = /豆浆|酸奶|牛奶/.test(c);
+    const cls = isFruit ? 'dot-fruit' : isNut ? 'dot-nut' : 'dot-protein';
+    const emo = isFruit ? '🍎' : isNut ? '🥜' : (isDrink ? '🥛' : '🥩');
+    push(cls, emo, c, isDrink ? '1杯（约200ml）' : '按主食份量');
+  });
+
+  (menu.veggies || []).forEach(v => push('dot-veggie', '🥬', (v && v.name) || String(v), '200g左右'));
+
+  if (menu.fruit) push('dot-fruit', '🍎', menu.fruit.name + '（加餐）', menu.fruit.portion);
+  if (menu.nut) push('dot-nut', '🥜', menu.nut.name, menu.nut.portion);
+
+  const oilName = (menu.oil && menu.oil.name) || String(menu.oil || '');
+  if (oilName) push('dot-oil', '🫒', oilName, '1小勺（约10g）');
+
+  return `
+    <div class="shopping-list">
+      <div class="sl-title">🛒 这顿就吃这些</div>
+      ${items.map(i => `
+        <div class="sl-item">
+          <span class="sl-dot ${i.cls}">${i.emoji}</span>
+          <span>${i.main}<span class="sl-qty"> · ${i.qty}</span></span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+/* ========== 模块2：营养拆解 ========== */
+function renderAnalysis(menu) {
+  menu = normalizeRecord(menu);
+  // 用剥掉括号说明的纯主食名查营养（「杂粮饭（白米+藜麦+黑米）」→「杂粮饭」），
+  // 否则括号里的食材会干扰匹配，甚至错配到蛋白质条目上
+  const carb = getNutrition(normalizeDish(menu.staple.name.split('+')[0]));
+  const prot = getNutrition(menu.protein.name);
+  const vegN = menu.veggies.map(v => ({ name: v.name, n: getNutrition(v.name) })).filter(x => x.n);
+  const fruitN = menu.fruit ? getNutrition(menu.fruit.name) : null;
+  const nutN = menu.nut ? getNutrition(menu.nut.name) : null;
+
+  // 碳水标签：主食名里能看出种类的优先
+  let carbLabel = normalizeDish(menu.staple.name.split('+')[0]);
+  if (menu.staple.name.includes('荞麦')) carbLabel = '荞麦面';
+  else if (menu.staple.name.includes('意面')) carbLabel = '全麦意面';
+  else if (menu.staple.name.includes('魔芋')) carbLabel = '魔芋面';
+  else if (menu.staple.name.includes('杂粮饭')) carbLabel = '杂粮饭';
+  else if (menu.staple.name.includes('薯饭')) carbLabel = '薯饭';
+  else if (menu.staple.name.includes('豆饭')) carbLabel = '豆饭';
+  else if (menu.staple.name.includes('菜饭')) carbLabel = '菜饭';
+  else if (menu.staple.name.includes('莜面')) carbLabel = '莜面';
+  else if (menu.staple.name.includes('绿豆面')) carbLabel = '绿豆面';
+  else if (menu.staple.name.includes('米粉')) carbLabel = '米粉';
+  else if (menu.staple.name.includes('燕麦')) carbLabel = '燕麦粥';
+  else if (menu.staple.name.includes('红薯') || menu.staple.name.includes('紫薯')) carbLabel = '红薯';
+  else if (menu.staple.name.includes('面包')) carbLabel = '全麦面包';
+  else if (menu.staple.name.includes('饺子')) carbLabel = '全麦饺子';
+
+  let protLabel = menu.protein.name;
+  if (menu.protein.name.includes('秋刀鱼')) protLabel = '清蒸秋刀鱼';
+  else if (menu.protein.name.includes('鸡胸')) protLabel = '鸡胸肉';
+  else if (menu.protein.name.includes('虾')) protLabel = '白灼虾';
+  else if (menu.protein.name.includes('牛肉')) protLabel = '瘦牛肉';
+  else if (menu.protein.name.includes('豆腐')) protLabel = '豆腐';
+  else if (menu.protein.name.includes('鸡蛋')) protLabel = '鸡蛋';
+
+  const extraNames = [];
+  if (menu.fruit) extraNames.push(menu.fruit.name.split('（')[0]);
+  if (menu.nut) extraNames.push(menu.nut.name);
+
+  return `
+    <div class="analysis-block">
+      <div class="ab-title">🔬 这顿的营养拆解</div>
+      <div class="macro-row">
+        <div class="macro-chip mc-carb">
+          <div class="mc-label">碳水</div>
+          <div class="mc-value">${carbLabel}</div>
+        </div>
+        <div class="macro-chip mc-protein">
+          <div class="mc-label">蛋白质</div>
+          <div class="mc-value">${protLabel}</div>
+        </div>
+        <div class="macro-chip mc-veggie">
+          <div class="mc-label">蔬菜</div>
+          <div class="mc-value">${menu.veggies.length}种 · ${menu.veggies.map(v=>v.name).join('/')}</div>
+        </div>
+        <div class="macro-chip mc-extra">
+          <div class="mc-label">加餐</div>
+          <div class="mc-value">${extraNames.length ? extraNames.join('+') : '无'}</div>
+        </div>
+      </div>
+      <div class="nutri-line nl-carb"><b>碳水｜</b>${carb ? carb.note : '复合碳水为主，分量控制在一个拳头内；隔夜冷藏再回热能多出些抗性淀粉'}</div>
+      <div class="nutri-line nl-protein"><b>蛋白质｜</b>${prot ? prot.note : '优质蛋白，本餐主力；按每周配额轮换来源，别天天同一种'}</div>
+      ${vegN.map(v => `<div class="nutri-line nl-veggie"><b>${v.name}｜</b>${v.n.note}</div>`).join('')}
+      ${fruitN ? `<div class="nutri-line nl-fruit"><b>${menu.fruit.name.split('（')[0]}｜</b>${fruitN.note}</div>` : ''}
+      ${nutN ? `<div class="nutri-line nl-nut"><b>${menu.nut.name}｜</b>${nutN.note}</div>` : ''}
+    </div>
+  `;
+}
+
+/* ========== 模块3：制作方法 ========== */
+function recipeCardHTML(dishName, recipe) {
+  return `
+    <div class="recipe-card">
+      <div class="rc-head">
+        <span class="rc-name">${dishName}</span>
+        <span class="rc-meta">⏱ ${recipe.time}</span>
+        <span class="rc-meta">${recipe.difficulty}</span>
+      </div>
+      <div class="rc-sub"><b>用料：</b>${recipe.ingredients.join('、')}</div>
+      <ol class="rc-steps">${recipe.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+      <div class="rc-tip"><b>💡 ${recipe.tips}</b></div>
+    </div>
+  `;
+}
+
+function renderRecipes(menu) {
+  menu = normalizeRecord(menu);
+  const dishes = [];
+  const seen = new Set();
+  const add = (name) => {
+    if (!name || seen.has(name)) return;
+    seen.add(name);
+    dishes.push({ name, recipe: getRecipe(name) });
+  };
+
+  const stapleName = menu.staple.name;
+  // 括号保护后按「+」拆：既要剥掉「荞麦粉≥50%」这类说明，
+  // 又不能把「杂粮饭（白米+藜麦+黑米）」内部的加号当成分隔
+  const rHolders = [];
+  const rSheltered = stapleName.replace(/（[^）]*）/g, m => {
+    rHolders.push(m); return '@@H' + (rHolders.length - 1) + '@@';
+  });
+  // 「+」前的整串是主食本体（含括号说明），只该出 1 道主食做法
+  const rMain = normalizeDish(rSheltered.replace(/@@H(\d+)@@/g, (_, i) => rHolders[+i]));
+  if (rMain) add(resolveDishKey(rMain) || rMain);
+  // 「+」后的才是额外搭配菜（如「+ 焯菠菜」），各出 1 道
+  // 主食本体串里带的蔬菜（「荞麦面 + 白灼虾 + 焯菠菜 + 芝麻油醋汁」）也拆出来做菜
+  const stripCook = s => { let t = normalizeDish(s); COOK_WORDS.forEach(w => { t = t.split(w).join(''); }); return t; };
+  const rVeg = menu.veggies.map(v => normalizeDish(v.name));
+  const rProtKey = proteinDishKey(menu.protein.name, state.currentMeal);
+  const rProtRaw = normalizeDish(menu.protein.name);
+  rMain.split(/[+＋、,，]/).forEach(p => {
+    if (p === rMain) return;
+    const np = normalizeDish(p);
+    if (!np) return;
+    if (rProtKey && sameFood(np, menu.protein.name)) return; // 和蛋白同一份，做法只出一次
+    if (rVeg.some(vn => stripCook(vn) === stripCook(np))) return; // 「焯菠菜」=「菠菜」，只做一次
+    if (resolveDishKey(np) === rProtKey) return;
+    if (np.length <= 2 && !RECIPE_DB[np]) return;
+    add(resolveDishKey(np) || np);
+  });
+  rSheltered.split('+').slice(1).forEach(part => {
+    const t = part.replace(/@@H(\d+)@@/g, (_, i) => rHolders[+i]);
+    const p = normalizeDish(t);
+    if (!p) return;
+    if (sameFood(p, menu.protein.name)) return;                 // 和蛋白同一份，跳过
+    if (rVeg.some(vn => sameFood(p, vn))) return;               // 蔬菜已做
+    // 「大量青菜」「配菜」「少许葱花」这类泛称没有可写的做法，直接跳过
+    if (/^(大量|少许|一小把|几片|适量|配菜)/.test(p)) return;
+    if (/^(青菜|蔬菜|绿叶菜|时蔬|菜叶)$/.test(p)) return;
+    if (p.length <= 2 && !RECIPE_DB[p]) return;                // 太短的碎片（「黑米」）跳过
+    if (p.includes('汁') || p.includes('酱')) return;           // 调味汁不是菜
+    add(resolveDishKey(p) || p);
+  });
+  // 蛋白：按餐次选做法（秋刀鱼早/晚清蒸、午香煎）
+  // proteinDishKey 已覆盖鱼/鸡/虾/牛/豆腐/蛋六类；其余才回落通用解析
+  const pk = proteinDishKey(menu.protein.name, state.currentMeal);
+  if (pk) add(pk);
+  else { const pn = normalizeDish(menu.protein.name); add(resolveDishKey(pn) || pn); }
+  // 蛋白是鸡蛋时，做法清单里显示「水煮蛋」比「鸡蛋」清楚
+  const proteinLabel = (pk === '水煮蛋') ? '鸡蛋（水煮）' : menu.protein.name;
+  // 蔬菜：解析成菜谱库的标准做法名
+  menu.veggies.forEach(v => add(resolveDishKey(v.name) || v.name));
+  // 蛋类搭配补充（如「番茄炒蛋」这类的做法）
+  const hasTomato = menu.veggies.some(v => normalizeDish(v.name).includes('番茄'))
+                 || normalizeDish(stapleName).includes('番茄');
+  if (normalizeDish(menu.protein.name).includes('鸡蛋') && hasTomato) add('番茄炒蛋');
+  if (normalizeDish(stapleName).includes('全麦面包')) add('全麦面包');
+
+  return `
+    <div class="recipe-block">
+      <div class="rb-title">👨‍🍳 怎么做（${dishes.length}道）</div>
+      ${dishes.map(d => recipeCardHTML(d.name, d.recipe)).join('')}
+    </div>
+  `;
+}
+
+function toggleRecipes() {
+  const area = document.getElementById('recipeArea');
+  const btn = document.querySelector('.toggle-recipes');
+  if (!area || !btn) return;
+  const showing = area.style.display === 'block';
+  area.style.display = showing ? 'none' : 'block';
+  btn.classList.toggle('open', !showing);
+  btn.textContent = showing ? '👨‍🍳 展开制作方法' : '🙈 收起制作方法';
+}
+
 
 function renderNutritionTip(menu) {
   const ctx = getWeekContext();
@@ -910,7 +2093,8 @@ function renderNutritionTip(menu) {
     if (dayRecord[m] && dayRecord[m].protein) todayProteins.push(dayRecord[m].protein);
   });
   if (todayProteins.length > 0) {
-    tips.push(`今天已吃：${todayProteins.join('、')}，注意蛋白质多样性`);
+    const pn = todayProteins.map(x => (typeof x === 'string' ? x : (x && x.name) || '')).filter(Boolean);
+    if (pn.length) tips.push(`今天已吃：${pn.join('、')}，注意蛋白质多样性`);
   }
 
   if (tips.length === 0) {
@@ -929,49 +2113,54 @@ function renderNutritionTip(menu) {
 
 function switchMeal(meal) {
   state.currentMeal = meal;
-  document.querySelectorAll('.meal-tab').forEach(t => t.classList.remove('active'));
-  event.target.closest('.meal-tab').classList.add('active');
-  renderMenu();
+  document.querySelectorAll('.meal-tab').forEach(t => {
+    t.classList.toggle('active', t.getAttribute('data-meal') === meal);
+  });
+  renderMenuPage();
 }
 
 function refreshMenu() {
-  renderMenu();
+  const dateKey = getDateKey(state.currentDate);
+  const rec = (state.records[dateKey] || {})[state.currentMeal];
+  if (rec && rec.confirmed) {
+    if (!confirm('这一餐已经记录了，换一组会替换原来的记录，确定吗？')) return;
+    delete state.records[dateKey][state.currentMeal];
+    saveState();
+  }
+  _currentMenu = smartPick(state.currentMeal);
+  renderMenuPage();
 }
 
 function confirmMenu() {
   const dateKey = getDateKey(state.currentDate);
   if (!state.records[dateKey]) state.records[dateKey] = {};
-
-  // 重新生成一次以获取当前的menu（实际上应该缓存）
-  // 为了简单，直接从DOM取不到，所以我们用全局变量
-  const menu = window._currentMenu || smartPick(state.currentMeal);
-  menu.confirmed = true;
-  state.records[dateKey][state.currentMeal] = menu;
+  if (state.records[dateKey][state.currentMeal] &&
+      state.records[dateKey][state.currentMeal].confirmed) {
+    showToast('这一餐已经记录过了，不会重复覆盖 ✅');
+    return;
+  }
+  const menu = _currentMenu || smartPick(state.currentMeal);
+  _currentMenu = menu;
+  // 结构化克隆（蛋白/蔬菜/水果都是对象，不能 JSON 后再当对象用）
+  const saved = {};
+  for (const k of ['staple','protein','veggies','fruit','nut','oil']) {
+    saved[k] = menu[k] ? JSON.parse(JSON.stringify(menu[k])) : menu[k];
+  }
+  saved.confirmed = true;
+  saved.generatedAt = Date.now();
+  state.records[dateKey][state.currentMeal] = saved;
   saveState();
-  renderMenu();
-  showToast('✅ 已记录！继续加油~');
+  renderMenuPage();
+  invalidatePages('record', 'weekly');   // 记录页和周报页下次进入时自动刷新
+  showToast('✅ 已记录！到「记录」页可以看今天吃了什么');
 }
 
-// 在renderMenu中缓存当前菜单
-const _origRenderMenu = renderMenu;
-renderMenu = function() {
-  const dateKey = getDateKey(state.currentDate);
-  const dayRecord = state.records[dateKey] || {};
-  if (dayRecord[state.currentMeal] && dayRecord[state.currentMeal].confirmed) {
-    window._currentMenu = dayRecord[state.currentMeal];
-  } else {
-    window._currentMenu = smartPick(state.currentMeal);
-  }
-  _origRenderMenu();
-};
-
 function changeDate(delta) {
+  // 搭配页的日期只影响搭配页自己，不会带着记录页和周报页一起跳
   state.currentDate.setDate(state.currentDate.getDate() + delta);
+  _currentMenu = null;
   updateDateText();
-  renderMenu();
-  // 如果在记录页或周报页，也刷新
-  if (state.currentPage === 'record') renderRecords();
-  if (state.currentPage === 'weekly') renderWeekly();
+  renderMenuPage();
 }
 
 function updateDateText() {
@@ -983,76 +2172,291 @@ function updateDateText() {
     `${d.getMonth()+1}月${d.getDate()}日 周${weekDays[d.getDay()]}${isToday ? '（今天）' : ''}`;
 }
 
+/* ============ 页面路由：三个页面完全独立 ============
+   每个页面只碰自己的容器，不读取也不写入其他页面的 DOM */
+const PAGE_IDS = { main: 'pageMain', record: 'pageRecord', weekly: 'pageWeekly' };
+let _rendered = {};
+
 function switchPage(page) {
   state.currentPage = page;
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  event.target.closest('.nav-item').classList.add('active');
-
-  document.querySelector('.main-page').style.display = page === 'main' ? 'block' : 'none';
-  document.getElementById('recordPage').classList.toggle('active', page === 'record');
-  document.getElementById('weeklyPage').classList.toggle('active', page === 'weekly');
-
-  if (page === 'record') renderRecords();
-  if (page === 'weekly') renderWeekly();
+  Object.keys(PAGE_IDS).forEach(k => {
+    const el = document.getElementById(PAGE_IDS[k]);
+    if (el) el.style.display = (k === page) ? 'block' : 'none';
+  });
+  document.querySelectorAll('.nav-item').forEach(n => {
+    n.classList.toggle('active', n.getAttribute('data-page') === page);
+  });
+  renderPage(page);
+  window.scrollTo && window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+/* 只渲染当前页；切走再切回来会重新渲染，保证数据是最新的 */
+function renderPage(page) {
+  try {
+    // 每次进入「记录」页都回到今天，避免上次看的日期造成混淆
+    if (page === 'record' && state.recordDate && state.recordDate !== todayKey()) {
+      state.recordDate = null;
+    }
+    if (page === 'main') renderMenuPage();
+    else if (page === 'record') renderRecordPage();
+    else if (page === 'weekly') renderWeeklyPage();
+    _rendered[page] = true;
+  } catch (err) {
+    const id = { main: 'menuContainer', record: 'recordList', weekly: 'weeklyContent' }[page];
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = '<div class="menu-card">这个页面渲染出错了：' + err.message + '</div>';
+    console.error(err);
+  }
+}
+
+/* 任意页写入新记录后，把其他页标记为“需要重渲染”，切过去时自动刷新 */
+function invalidatePages(...pages) {
+  pages.forEach(p => { _rendered[p] = false; });
+}
+
+function ensureFresh(page) {
+  if (!_rendered[page]) renderPage(page);
+}
+
 
 // ==================== 记录页 ====================
 
-function renderRecords() {
-  const container = document.getElementById('recordList');
-  const dates = Object.keys(state.records).sort().reverse();
+/* ============ 记录页（独立） ============
+   只展示 state.records 里 confirmed 的真实饮食，不涉及任何搭配逻辑 */
 
-  if (dates.length === 0) {
-    container.innerHTML = `
-      <div class="empty-state">
-        <div class="emoji">📝</div>
-        <p>还没有记录哦<br>去搭配页面选择"就吃这个"开始记录吧</p>
-      </div>
-    `;
+function getWeekDatesByOffset(offset) {
+  const base = new Date(state.currentDate);
+  base.setDate(base.getDate() + offset * 7);
+  const day = base.getDay() || 7;
+  const monday = new Date(base);
+  monday.setDate(base.getDate() - day + 1);
+  const dates = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(monday);
+    d.setDate(monday.getDate() + i);
+    dates.push(getDateKey(d));
+  }
+  return dates;
+}
+
+function changeWeeklyWeek(delta) {
+  state.weeklyOffset = (state.weeklyOffset || 0) + delta;
+  renderWeeklyPage();
+}
+
+/* 唯一的「今天」判定入口：全站只认它，避免各处 new Date 不一致 */
+function todayKey() {
+  return getDateKey(new Date(state.currentDate));
+}
+
+/* 记录页当前查看的日期（独立于搭配页的日期） */
+function recordViewDate() {
+  if (state.recordDate) return new Date(state.recordDate);
+  return new Date(state.currentDate);
+}
+function setRecordViewDate(d) {
+  state.recordDate = getDateKey(d);
+  _delArm = null;
+  renderRecordPage();
+}
+
+function changeRecordDay(delta) {
+  const d = recordViewDate();
+  d.setDate(d.getDate() + delta);
+  setRecordViewDate(d);
+}
+
+function jumpRecordDate(dk) {
+  const [y, m, d] = dk.split('-');
+  setRecordViewDate(new Date(+y, +m - 1, +d));
+}
+
+/* 以某天为中心生成日期条：前后各 3 天，共 7 天 */
+function stripDates(center) {
+  const out = [];
+  for (let i = -3; i <= 3; i++) {
+    const d = new Date(center);
+    d.setDate(d.getDate() + i);
+    out.push(getDateKey(d));
+  }
+  return out;
+}
+
+function weekRangeLabel(dates) {
+  const a = dates[0].split('-'), b = dates[6].split('-');
+  const cur = getWeekDatesByOffset(0);
+  const isThis = dates[0] === cur[0];
+  return `${a[1]}月${a[2]}日 - ${b[1]}月${b[2]}日` + (isThis ? '（本周）' : '');
+}
+
+/* ============ 删除：两段式确认，不依赖 confirm() ============ */
+let _delArm = null;
+
+function armDelete(dk, meal, btn) {
+  // 再点一次同一个 → 真删；点别的 → 切换目标
+  if (_delArm && _delArm.dk === dk && _delArm.meal === meal) {
+    doDelete(dk, meal);
     return;
   }
+  if (btn) {
+    btn.classList.add('confirming');
+    btn.innerHTML = '再点一次确认删除';
+  }
+  _delArm = { dk, meal, btn };
+  // 4 秒后自动撤销确认态，避免误留
+  setTimeout(() => disarmDelete(), 4000);
+}
 
+function disarmDelete() {
+  if (_delArm && _delArm.btn) {
+    _delArm.btn.classList.remove('confirming');
+    _delArm.btn.innerHTML = '✕ 撤销记录';
+  }
+  _delArm = null;
+}
+
+function doDelete(dk, meal) {
+  const name = { breakfast: '早餐', lunch: '午餐', dinner: '晚餐' }[meal];
+  _delArm = null;
+  if (state.records[dk]) {
+    delete state.records[dk][meal];
+    if (!Object.keys(state.records[dk]).length) delete state.records[dk];
+  }
+  saveState();
+  invalidatePages('weekly');      // 周报依赖记录，标记待刷新
+  renderRecordPage();
+  showToast(`已撤销 ${dk.split('-')[1]}月${dk.split('-')[2]}日 的${name}记录`);
+}
+
+function renderRecordPage() {
+  const listEl = document.getElementById('recordList');
+  const sumEl = document.getElementById('recordSummary');
+  const txtEl = document.getElementById('recordDayText');
+  const stripEl = document.getElementById('dayStrip');
+  if (!listEl) return;
+
+  _delArm = null;
+  const weekDays = ['日','一','二','三','四','五','六'];
+  const tKey = todayKey();
+  const view = recordViewDate();
+  const viewKey = getDateKey(view);
+  const isViewToday = (viewKey === tKey);
+
+  /* --- 顶部横向日期条（可点，直接跳到那天） --- */
+  if (stripEl) {
+    const keys = stripDates(view);
+    stripEl.innerHTML = keys.map(dk => {
+      const [y, m, d] = dk.split('-');
+      const wd = new Date(+y, +m - 1, +d).getDay();
+      const cnt = state.records[dk] ? Object.keys(state.records[dk]).length : 0;
+      const cls = ['day-chip'];
+      if (dk === viewKey) cls.push('active');
+      if (dk === tKey) cls.push('today');
+      if (cnt >= 3) cls.push('has'); else if (cnt > 0) cls.push('part');
+      return `<div class="${cls.join(' ')}" onclick="jumpRecordDate('${dk}')">`
+           + `<div class="dc-w">${dk === tKey ? '今天' : '周' + weekDays[wd]}</div>`
+           + `<div class="dc-d">${+d}</div><div class="dc-dot"></div></div>`;
+    }).join('');
+    // 让当前选中日期滚动到可视区域中间
+    const act = stripEl.querySelector('.day-chip.active');
+    if (act && act.scrollIntoView) {
+      try { act.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {}
+    }
+  }
+
+  /* --- 当天标题 --- */
+  if (txtEl) {
+    const [y, m, d] = viewKey.split('-');
+    const wd = new Date(+y, +m - 1, +d).getDay();
+    txtEl.textContent = `${+m}月${+d}日 周${weekDays[wd]}` + (isViewToday ? ' · 今天' : '');
+  }
+
+  /* --- 当天三餐 --- */
+  const record = state.records[viewKey];
+  let logged = 0;
   let html = '';
-  dates.forEach(dk => {
-    const record = state.records[dk];
-    const [y,m,d] = dk.split('-');
-    const weekDays = ['日','一','二','三','四','五','六'];
-    const dateObj = new Date(y, m-1, d);
-    const dayLabel = `${m}月${d}日 周${weekDays[dateObj.getDay()]}`;
 
-    html += `<div class="record-day">`;
-    html += `<div class="day-header"><span class="day-date">${dayLabel}</span></div>`;
-    html += `<div class="day-meals">`;
-
-    ['breakfast','lunch','dinner'].forEach(meal => {
-      const emoji = {breakfast:'🌅', lunch:'☀️', dinner:'🌙'}[meal];
-      const name = {breakfast:'早餐', lunch:'午餐', dinner:'晚餐'}[meal];
-      if (record[meal] && record[meal].confirmed) {
-        const r = record[meal];
-        html += `<div style="margin-bottom:8px;"><strong>${emoji} ${name}：</strong><br>`;
-        html += `<span>${r.staple.name}</span>`;
-        html += `<span>${r.protein.name}</span>`;
-        r.veggies.forEach(v => html += `<span>${v.name}</span>`);
-        if (r.fruit) html += `<span>${r.fruit.name}</span>`;
-        if (r.nut) html += `<span>${r.nut.name}</span>`;
-        html += `</div>`;
-      } else {
-        html += `<div style="margin-bottom:8px;color:#ccc;">${emoji} ${name}：未记录</div>`;
+  ['breakfast','lunch','dinner'].forEach(meal => {
+    const emoji = { breakfast:'🌅', lunch:'☀️', dinner:'🌙' }[meal];
+    const name = { breakfast:'早餐', lunch:'午餐', dinner:'晚餐' }[meal];
+    const r = record && record[meal] && record[meal].confirmed ? record[meal] : null;
+    if (r) {
+      logged++;
+      html += `<div class="rec-meal">`;
+      html += `<div class="rec-meal-head"><strong>${emoji} ${name}</strong>`;
+      html += `<button class="rec-del" onclick="armDelete('${viewKey}','${meal}',this)">✕ 撤销记录</button></div>`;
+      html += `<div class="rec-tags">`;
+      if (r.staple) {
+        const s = typeof r.staple === 'string' ? { name: r.staple } : r.staple;
+        if (s && s.name) html += `<span class="tag-carb">${s.name}</span>`;
       }
-    });
-
-    html += `</div></div>`;
+      if (r.protein) {
+        const p = typeof r.protein === 'string' ? { name: r.protein } : r.protein;
+        if (p && p.name) html += `<span class="tag-protein">${p.name}</span>`;
+      }
+      if (r.veggies) r.veggies.forEach(v => {
+        const vv = typeof v === 'string' ? { name: v } : v;
+        if (vv && vv.name) html += `<span class="tag-veggie">${vv.name}</span>`;
+      });
+      if (r.fruit) {
+        const f = typeof r.fruit === 'string' ? { name: r.fruit } : r.fruit;
+        if (f && f.name) html += `<span class="tag-fruit">${f.name}</span>`;
+      }
+      if (r.nut) {
+        const n = typeof r.nut === 'string' ? { name: r.nut } : r.nut;
+        if (n && n.name) html += `<span class="tag-nut">${n.name}</span>`;
+      }
+      html += `</div></div>`;
+    } else {
+      html += `<div class="rec-meal empty"><span>${emoji} ${name}：未记录</span></div>`;
+    }
   });
 
-  container.innerHTML = html;
+  const dayCard = `<div class="record-day${isViewToday ? ' today' : ''}">`
+    + `<div class="day-header"><span class="day-date">当日进度</span>`
+    + (record ? `<span class="day-count">${logged}/3 餐</span>` : `<span class="day-count zero">未记录</span>`)
+    + `</div>` + html + `</div>`;
+
+  listEl.innerHTML = dayCard;
+
+  if (sumEl) {
+    // 概况卡始终按「本周」统计，方便横向对照上面那一周日期条
+    const weekDates = getWeekDatesByOffset(0);
+    let weekLogged = 0, daysTouched = 0;
+    weekDates.forEach(k => {
+      const c = state.records[k] ? Object.keys(state.records[k]).length : 0;
+      if (c) daysTouched++;
+      weekLogged += c;
+    });
+    const pct = Math.round(weekLogged / 21 * 100);
+    sumEl.innerHTML = `
+      <div class="weekly-card">
+        <h3>📌 本周记录概况</h3>
+        <div class="weekly-score" style="padding:8px 0 4px;">
+          <div class="score" style="font-size:40px;">${weekLogged}<span style="font-size:18px;color:#bbb;">/21</span></div>
+          <div class="score-label">本周已记录 ${weekLogged} 餐 · 覆盖 ${daysTouched}/7 天 · 完成度 ${pct}%</div>
+        </div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:${pct}%;background:${pct>=80?'var(--green)':pct>=50?'var(--orange)':'var(--red)'}"></div></div>
+        <div style="font-size:13px;color:var(--gray);line-height:1.7;margin-top:8px;">
+          ${weekLogged === 0 ? '本周还没有记录。去「搭配」页选好菜单后点"就吃这个"，就会自动出现在这里。'
+            : weekLogged < 21 ? '还差 ' + (21 - weekLogged) + ' 餐没记录。缺的餐次会影响周报准确度。'
+            : '本周 21 餐全记满了，周报的数据会很准。'}
+          ${isViewToday ? '' : '<br>⚠️ 你正在看<b>非今天</b>的记录，只能查看和撤销，不能补记。'}
+        </div>
+      </div>`;
+  }
+  ensureFresh('weekly');
 }
 
 // ==================== 周报页 ====================
 
-function renderWeekly() {
+function renderWeeklyPage() {
   const container = document.getElementById('weeklyContent');
-  const ctx = getWeekContext();
-  const weekDates = getWeekDates();
+  const offset = state.weeklyOffset || 0;
+  const weekDates = getWeekDatesByOffset(offset);
+  const ctx = getWeekContext(weekDates);
+  const txtEl = document.getElementById('weeklyWeekText');
+  if (txtEl) txtEl.textContent = weekRangeLabel(weekDates);
   const [y1,m1,d1] = weekDates[0].split('-');
   const [y2,m2,d2] = weekDates[6].split('-');
 
@@ -1223,8 +2627,15 @@ function showToast(msg) {
 
 // ==================== 初始化 ====================
 
-updateDateText();
-renderMenu();
+try {
+  state.currentPage = 'main';
+  updateDateText();
+  switchPage('main');
+} catch (err) {
+  const el = document.getElementById('menuContainer');
+  if (el) el.innerHTML = '<div class="menu-card">页面初始化出错：' + err.message + '</div>';
+  console.error(err);
+}
 </script>
 </body>
 </html>
